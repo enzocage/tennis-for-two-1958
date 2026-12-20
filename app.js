@@ -374,8 +374,12 @@
   const strikes={KeyS:0,ArrowDown:1};
   const turnKeys=['KeyA','KeyD','ArrowLeft','ArrowRight'];
   addEventListener('keydown',e=>{
-    if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||$('dialog[open]'))return;
-    if(e.code==='KeyL'&&!e.repeat)$('#language').click();
+    if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.isComposing)return;
+    if(e.code==='KeyL'){
+      if(!e.repeat)toggleLanguages();
+      return;
+    }
+    if($('dialog[open]'))return;
     if(e.code==='KeyF'&&!e.repeat)$('#fullscreen').click();
     if(e.code==='KeyM'&&!e.repeat)$('#sound').click();
     if(e.code==='KeyB'&&!e.repeat)retroButton.click();
@@ -480,14 +484,19 @@
     requestAnimationFrame(frame);
   }
   const reader=$('#history iframe');
+  let originalEdition=false;
   function synchronizeReader(){
-    if(reader.hasAttribute('src'))reader.contentWindow?.postMessage({tennisLanguage:Locale.code},'*');
+    if(reader.hasAttribute('src'))reader.contentWindow?.postMessage({
+      tennisLanguage:Locale.code,originalEdition
+    },'*');
   }
   addEventListener('message',e=>{
-    if(e.source===reader.contentWindow&&e.data==='tennis-reader-ready')synchronizeReader();
+    if(e.source!==reader.contentWindow)return;
+    if(e.data==='tennis-reader-ready')synchronizeReader();
+    if(e.data==='tennis-language-menu'&&view==='history')toggleLanguages();
+    if(e.data?.editionFor===Locale.code)originalEdition=e.data.originalEdition===true;
   });
   function refreshLabels(){
-    synchronizeReader();
     if(loaded)Circuit.translate();
     panel.translate();
     updateModeLabels();
@@ -506,11 +515,25 @@
     if(ump)UmpirePanel.show(ump,mode==='solo');
     status();
   }
-  $('#language').onclick=()=>{
+  const languageButton=$('#language'),languageDialog=$('#languages');
+  function toggleLanguages(){
+    if(languageDialog.open)return languageDialog.close();
+    if($('dialog[open]'))return;
     dialog('#languages');
-    $('#languageList [aria-pressed=true]').focus();
+    languageButton.setAttribute('aria-expanded','true');
+    const active=$('#languageList [aria-pressed=true]');
+    active.focus({preventScroll:true});
+    active.scrollIntoView({block:'nearest'});
+  }
+  languageButton.onclick=toggleLanguages;
+  languageDialog.onclose=()=>{
+    if(!languageDialog.open)languageButton.setAttribute('aria-expanded','false');
   };
-  Locale.init(refreshLabels);
+  Locale.init(()=>{
+    originalEdition=false;
+    synchronizeReader();
+    refreshLabels();
+  });
   refreshLabels();
   // Start with a live demonstration. Either controller takes over immediately.
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches) {

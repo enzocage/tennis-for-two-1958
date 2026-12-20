@@ -40,12 +40,16 @@
 .toolbar #tournament[aria-pressed=true],#retroSound[aria-pressed=true]{background:var(--red);color:#fff1cf;border-color:#712b16;box-shadow:var(--cast)}
 .tools{gap:clamp(6px,.78vw,16px)}
 .tools .icon,.options .icon,#language{padding:0;min-width:37px;width:37px;height:37px;border-radius:50%;font-size:16px}
-#language{width:auto;border-radius:4px;padding:0 .55em;font:700 13px var(--mono)}
+#language{position:relative;width:auto;border-radius:4px;padding:0 .55em;font:700 13px var(--mono)}
+#language::before{content:"";position:absolute;inset:-5px -1px}
+#language>*{pointer-events:none}
 #language span{padding-top:2px}
 #retroSound{font-size:12px}
 .tools .divider,.options .divider{background:#9c8c6b;box-shadow:1px 0 #fff0ce}
 .mast button:hover,.toolbar button:hover,.transport button:hover,#language:hover,#retroSound:hover{color:#fffce6;filter:brightness(1.16)}
-.mast button:active,.toolbar button:active,.transport button:active,#language:active,#retroSound:active{box-shadow:inset 0 3px 5px #100c06a8;transform:translateY(2px)}
+.mast button:active,.toolbar button:active,.transport button:active,#retroSound:active{box-shadow:inset 0 3px 5px #100c06a8;transform:translateY(2px)}
+/* Keep the pointer target stationary from press to release. */
+#language:active,#languageList button:active,#languages .close:active{box-shadow:inset 0 3px 5px #100c06a8;transform:none}
 .mast button:focus-visible,.toolbar button:focus-visible,dialog :focus-visible{outline:2px solid #cb5725;outline-offset:3px}
 .toolbar .status{
   justify-self:start;padding:9px 14px;min-height:40px;line-height:1.2;color:#ffdc95;
@@ -114,7 +118,9 @@ dialog .close,#prefs .close{color:#f9e9bd;background:#973d26;border-radius:50%;b
 dialog button:not(:disabled):hover{color:var(--oxide)}
 #prefs .close:hover,dialog .close:hover,#calibrate:hover,#resumeMatch:hover{color:white;filter:brightness(1.13)}
 #prefs #calibrate{white-space:normal;height:auto;padding-block:10px}
-#languages{width:min(590px,94vw);padding:clamp(16px,3.5vw,32px)}
+#languages{width:min(590px,94vw);padding:clamp(16px,3.5vw,32px);overscroll-behavior:contain}
+#languageTitle{padding-inline-end:40px}
+#languageList button{min-height:44px}
 #languageList{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 #languageList button{padding:13px 10px;justify-content:start;gap:10px;font:700 16px var(--ui);background:url(texture.svg),#faebc8;background-blend-mode:soft-light;border:1px solid #907a57;border-radius:3px;box-shadow:0 2px #988261,1px 3px 3px #422b1642}
 #languageList button:before{content:attr(data-code);font:700 12px var(--mono);color:#93442c;border-right:1px solid #897b5b;padding-right:8px}
@@ -231,6 +237,8 @@ html:is(:lang(ar),:lang(hi),:lang(zh),:lang(ja),:lang(ko)) :is(button,.keys,.sta
   .toolbar .actions button{min-width:28px;padding-inline:4px}
 }
 @media(pointer:coarse){
+  #language{min-width:40px;min-height:38px;border-radius:6px}
+  #language::before{inset:-3px -1px}
   #bench .interactive:hover{fill-opacity:0}
   #bench .player{touch-action:none}
   .mast nav button,.toolbar .actions button{touch-action:manipulation}

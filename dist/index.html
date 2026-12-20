@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="circuit.css?v=fd6c473cbb">
   <link rel="stylesheet" href="finish.css?v=be26853683">
   <link rel="stylesheet" href="referee.css?v=d9b8d00220">
-  <link rel="stylesheet" href="console.css?v=fa9722b125">
+  <link rel="stylesheet" href="console.css?v=e877aad269">
   <script defer src="lab-text.js?v=2610b54d69"></script>
   <script defer src="languages.js?v=bf9ea70bc0"></script>
   <script defer src="physics.js?v=532b1e641b"></script>
@@ -24,7 +24,7 @@
   <script defer src="referee.js?v=444d30a383"></script>
   <script defer src="referee-audio.js?v=6d048ecbd1"></script>
   <script defer src="referee-panel.js?v=910d7bf993"></script>
-  <script defer src="app.js?v=08c6ff23da"></script>
+  <script defer src="app.js?v=96b782b58c"></script>
 </head>
 <body>
   <header class="mast">
@@ -45,7 +45,7 @@
         <span>Retro Sound</span>
       </button>
       <button class="icon" id="sound" aria-label="Ton ausschalten" title="Ton ausschalten (M)"><i data-icon="speaker"></i></button>
-      <button id="language" aria-haspopup="dialog" aria-controls="languages" aria-keyshortcuts="L">
+      <button type="button" id="language" aria-haspopup="dialog" aria-expanded="false" aria-controls="languages" aria-keyshortcuts="L">
         <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20M4 6.5Q12 10 20 6.5M4 17.5Q12 14 20 17.5"/></svg>
         <span>EN</span>
       </button>
@@ -82,7 +82,7 @@
       </div>
       <div id="electronics"></div>
     </section>
-    <section class="view" id="history" hidden aria-label="Historisches Archiv"><iframe title="Tennis for Two im historischen Kontext" data-src="archive.html?v=d1406d3d9f"></iframe></section>
+    <section class="view" id="history" hidden aria-label="Historisches Archiv"><iframe title="Tennis for Two im historischen Kontext" data-src="archive.html?v=fd60b47b1a"></iframe></section>
   </main>
   <footer class="toolbar">
     <div class="status"><span class="pilot"></span><span id="status">Bereit</span><output id="score" hidden></output></div>
@@ -101,7 +101,7 @@
   </footer>
   <div id="tip" hidden></div>
   <div id="refLive" role="status" aria-live="polite"></div>
-  <dialog id="languages" aria-labelledby="languageTitle">
+  <dialog id="languages" aria-labelledby="languageTitle" translate="no">
     <button class="close icon" aria-label="Schließen"><i data-icon="close"></i></button>
     <small>TENNIS FOR TWO · 1958</small>
     <h2 id="languageTitle">Sprache</h2>
