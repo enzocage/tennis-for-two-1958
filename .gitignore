@@ -1,6 +1,7 @@
 # Lokale Quellen, temporäre Tests und Exporte
 /.qa/
 /*.mp4
+/*.docx
 /*.jpeg
 /*.jpg
 /*.png

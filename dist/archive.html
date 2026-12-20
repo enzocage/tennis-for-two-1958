@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ein Ball aus Licht · Tennis for Two</title>
+  <link rel="stylesheet" href="archive.css">
+  <script defer src="physics.js"></script>
+  <script defer src="archive.js"></script>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="expand" viewBox="0 0 24 24">
+    <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>
+  </symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></symbol>
+</svg>
+<main id="anfang">
+  <article>
+    <div class="opening">
+      <div>
+        <p class="label dateline">Brookhaven &nbsp;·&nbsp; 18. Oktober 1958</p>
+        <h1>Ein Ball<br>aus <em>Licht</em></h1>
+        <p class="intro">Zwei Menschen stehen vor einem Oszilloskop. Ein heller Punkt fliegt über einen kurzen Strich. Für den nächsten Schlag bleiben nur Augenblicke.</p>
+        <a class="analysis-link" id="gesamtanalyse" href="analyse.html">
+          <strong>Gesamtanalyse</strong>
+          <span>6 Kapitel &nbsp;·&nbsp; 4 Tabellen &nbsp;·&nbsp; Volltext</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg>
+        </a>
+        <div class="contents">
+          <a href="#plan">Schaltplan</a>
+          <a href="#abgleich">Filmabgleich</a>
+          <a href="#ton">Hörproben</a>
+          <a href="#quellen">Quellen</a>
+        </div>
+      </div>
+      <figure>
+        <button class="plate" data-view="DuMont · Type 304-A" aria-label="DuMont-Oszilloskop vergrößern">
+          <img src="archive/dumont.jpg" width="705" height="626" alt="Rundes Schirmglas eines DuMont 304-A. Über der grünen Platzlinie ist ein kurzer leuchtender Bogen sichtbar.">
+          <svg aria-hidden="true"><use href="#expand"/></svg>
+        </button>
+        <figcaption><span>DuMont 304-A</span> Die Anzeige in einer späteren Aufnahme des Labors. <a class="ref" href="#q8">8</a></figcaption>
+      </figure>
+    </div>
+
+    <section class="spread">
+      <div class="side">
+        <p class="label">01 &nbsp; / &nbsp; Besuchertag</p>
+        <h2>Ein Experiment <br>für zwei</h2>
+      </div>
+      <div class="story">
+        <p>Wer im Herbst 1958 das Brookhaven National Laboratory in Upton auf Long Island besucht, kann dort Schlange stehen, um Tennis zu spielen. Auf dem kleinen Leuchtschirm sieht man das Spielfeld von der Seite. Das Netz ist ein senkrechter Strich. Die Schläger bleiben unsichtbar. Jede Handsteuerung hat einen Drehknopf für den Winkel und einen Taster für den Schlag. <a class="ref" href="#q1">1</a></p>
+        <p>William A. Higinbotham leitet dort die Abteilung für Instrumentenbau. Schon am MIT hat er an Radaranzeigen gearbeitet. In der Anleitung des Analogrechners stößt er auf ein vertrautes Problem aus der Mechanik, die Flugbahn eines springenden Balls. Was passiert, wenn zwei Besucher im richtigen Moment dessen Richtung ändern können?</p>
+        <p>Für den ersten Entwurf braucht Higinbotham seiner Erinnerung nach etwa zwei Stunden. Die Techniker Robert V. Dvorak Sr. und David Potter helfen beim Aufbau. Dvorak verdrahtet die Schaltung in rund drei Wochen. Der Rechner, ein <strong>Donner Model 30</strong> mit Elektronenröhren, und das DuMont-Oszilloskop stammen aus dem Laborbestand. <a class="ref" href="#q1">1</a> <a class="ref" href="#q2">2</a></p>
+        <aside>
+          <h3>Wie groß war die Röhre?</h3>
+          <p>Brookhaven nennt fünf Zoll Durchmesser, der Spielehistoriker Raiford Guins fünfeinhalb. Das entspricht etwa 13 bis 14 Zentimetern. Das Hameg HM 207 der Simulation ist in den Aufnahmen des späteren T42-Nachbaus zu sehen. <a class="ref" href="#q1">1</a> <a class="ref" href="#q2">2</a> <a class="ref" href="#q10">10</a></p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="plan">
+      <p class="label">02 &nbsp; / &nbsp; Schaltplan</p>
+      <div class="spread prelude">
+        <h2>Wo der Ball <br>gespeichert ist</h2>
+        <p>Ein Kondensator speichert elektrische Ladung. Seine Spannung kann für eine Geschwindigkeit oder einen Ort stehen. In der Zeichnung <i>Tennis Programming</i> lassen sich die Wege der Signale von den Tastern bis zu den Ausgängen verfolgen. <a class="ref" href="#q3">3</a></p>
+      </div>
+      <figure class="document">
+        <button class="plate" data-view="Brookhaven · Tennis Programming" aria-label="Schaltplan im Detail untersuchen">
+          <img src="archive/schaltplan.png" width="2880" height="1800" loading="lazy" alt="Schaltplan mit Relaisschaltern links, Vertikalzweig oben, Horizontalzweig unten und Anschlüssen rechts.">
+          <svg aria-hidden="true"><use href="#expand"/></svg>
+        </button>
+        <figcaption>
+          <div><span>BNL · 1958</span> Tennis Programming, Schematic. Digitalisat in Negativdarstellung.</div>
+          <a href="archive/schaltplan.png" target="_blank" rel="noopener">PNG · 2880 × 1800</a>
+        </figcaption>
+      </figure>
+      <div class="plan-index">
+        <div>
+          <h3>Die Zeichnung lesen</h3>
+          <p>Ein Detail öffnet den Ausschnitt direkt im Plan.</p>
+        </div>
+        <ol>
+          <li><button data-focus="0">Taster und Aufschlag</button><p>Links unten liegen die Taster, im Plan <i>P.B.</i> für „push button“. Die Kürzel <i>N.O.</i> und <i>N.C.</i> bezeichnen in Ruhe offene und geschlossene Kontakte. <i>Shift Service</i> wechselt die Aufschlagseite.</p></li>
+          <li><button data-focus="1">Flughöhe</button><p>Die Stufen 1 und 2 bilden den Vertikalzweig. Die Schwerkraft verändert die vertikale Geschwindigkeit. Deren Integral bestimmt die Höhe. Ohne Luftwiderstand ergibt sich zwischen zwei Kontakten eine Parabel.</p></li>
+          <li><button data-focus="2">Entfernung</button><p>Stufe 6 liefert das Geschwindigkeitssignal für Stufe 7. Der eingezeichnete Widerstand von 1 MΩ und der Rückkopplungskondensator von 1 µF ergeben für diesen idealisierten Integrator eine Zeitkonstante von einer Sekunde.</p></li>
+          <li><button data-focus="3">Netz und Mittellinie</button><p><i>Net Height</i> prüft die Ballhöhe. Erst mit der Information über die Platzmitte ergibt sich ein Netztreffer. Beim T42-Nachbau kehrt sich dort die waagerechte Bewegung um, die senkrechte bleibt erhalten. <a class="ref" href="#q7">7</a></p></li>
+          <li><button data-focus="4">Aus und Schlagsperre</button><p>Die Stufen 8 und 9 überwachen die seitlichen Grenzen, Stufe 10 die Platzmitte. Der Zweig <i>Stroke Interlock</i> verhindert, dass dieselbe Seite sofort noch einmal schlägt. Ein Volley ist möglich, sobald die Gegenseite freigegeben ist.</p></li>
+        </ol>
+      </div>
+      <div class="spread explanation">
+        <div class="side">
+          <svg class="trace" viewBox="0 0 320 144" role="img" aria-label="Die Signale Platz, Netz und Ball werden rasch abwechselnd auf den Schirm geschrieben.">
+            <defs>
+              <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0V16" stroke="currentColor" fill="none" stroke-opacity=".16"/></pattern>
+            </defs>
+            <rect width="320" height="144" fill="url(#grid)"/>
+            <g stroke="currentColor" stroke-width="2">
+              <path d="M8 80H88M160 80V52"/><circle cx="248" cy="48" r="3" fill="currentColor"/>
+            </g>
+            <g text-anchor="middle" fill="currentColor"><text x="48" y="118">Platz</text><text x="160" y="118">Netz</text><text x="272" y="118">Ball</text></g>
+          </svg>
+        </div>
+        <div class="story">
+          <h3>Wie ein Strahl drei Dinge zeichnet</h3>
+          <p>Vier der zehn Operationsverstärker berechnen die Bewegung. Die anderen sechs erkennen Ereignisse und steuern den Ablauf. Für das Bild gibt es einen eigenen elektronischen Umschalter. Germaniumtransistoren führen die Signale für Spielfeld, Netz und Ball rasch nacheinander an die Röhre. Der Brookhavener Physiker Peter Takacs nennt dafür 36 Hertz. <a class="ref" href="#q1">1</a> <a class="ref" href="#q3">3</a></p>
+          <p>Im X-Y-Betrieb lenken zwei Spannungen den Elektronenstrahl waagerecht und senkrecht ab. Das Nachleuchten der Leuchtschicht und die Wahrnehmung des Auges verbinden die Teilbilder. Auf Film kann die Spur länger erscheinen, weil die Kamera während einer Belichtung mehrere Positionen erfasst.</p>
+          <aside>
+            <h3>Was der Plan offenlässt</h3>
+            <p>Higinbotham nennt 1976 unter anderem eine fehlende Verbindung und fehlerhafte Kontaktstellungen. Laut Guins korrigierten die Techniker den Aufbau 1958, ohne jede Änderung nachzutragen. Die Simulation übersetzt die dokumentierten Funktionen in ein mathematisches Modell. Aus dem Blatt allein lassen sich weder der letzte Verdrahtungsstand noch die exakten Schaltzeiten jedes Relais ermitteln. <a class="ref" href="#q2">2</a> <a class="ref" href="#q4">4</a></p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="filme">
+      <p class="label">03 &nbsp; / &nbsp; Filmaufnahmen</p>
+      <div class="spread prelude">
+        <h2>Was man sieht <br>und hört</h2>
+        <p>Die drei Filme zeigen spätere Nachbauten. An ihren Drehknöpfen, Relais und Leuchtspuren lässt sich ablesen, wie unterschiedlich ein Ballwechsel aussehen und klingen kann. Die Zeitmarken führen zur jeweiligen Stelle im Film.</p>
+      </div>
+      <div class="reel">
+        <h3>William Hunter <span>2007 · Brookhaven</span></h3>
+        <div class="frames trio">
+          <figure>
+            <button class="plate" data-view="William Hunter · 00:08" aria-label="Bild der Flugbahn vergrößern">
+              <img src="archive/hunter-08.jpg" loading="lazy" width="320" height="240" alt="Ein bläulich weißer Leuchtpunkt fliegt knapp über das Netz.">
+            </button>
+            <figcaption><a href="https://www.youtube.com/watch?v=6PG2mdU_i8k&amp;t=8s" target="_blank" rel="noopener">00:08</a> Hinter dem Ball bleibt eine feine Spur über dem Netz sichtbar.</figcaption>
+          </figure>
+          <figure>
+            <button class="plate" data-view="William Hunter · 00:16" aria-label="Bild der Handsteuerung vergrößern">
+              <img src="archive/hunter-16.jpg" loading="lazy" width="320" height="240" alt="Zwei Hände halten einen Metallkasten mit schwarzem Drehknopf.">
+            </button>
+            <figcaption><a href="https://www.youtube.com/watch?v=6PG2mdU_i8k&amp;t=16s" target="_blank" rel="noopener">00:16</a> Die Fingerspitzen umfassen den schwarzen Drehknopf. „Up“ markiert die Richtung.</figcaption>
+          </figure>
+          <figure>
+            <button class="plate" data-view="William Hunter · 00:50" aria-label="Bild der Relais vergrößern">
+              <img src="archive/hunter-50.jpg" loading="lazy" width="320" height="240" alt="Nahaufnahme mehrerer hintereinander angeordneter Relais und ihrer Verdrahtung.">
+            </button>
+            <figcaption><a href="https://www.youtube.com/watch?v=6PG2mdU_i8k&amp;t=50s" target="_blank" rel="noopener">00:50</a> Hinter den Drähten steht eine Reihe von Relais in transparenten Gehäusen.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="spread comparison" id="abgleich">
+        <div>
+          <h3>Eine Flugbahn im Vergleich</h3>
+          <p>Wie genau folgt die berechnete Bahn dem gefilmten Lichtpunkt? Mit dem Schieber lassen sich 45 Einzelbilder aus Hunters Film untersuchen. Die Ausgangswerte für Ort und Geschwindigkeit wurden an diesen Flug angepasst. Danach rechnet das Modell frei weiter. <a class="ref" href="#q9">9</a></p>
+          <table>
+            <caption>Position in Bildpunkten</caption>
+            <thead><tr><th></th><th>X</th><th>Y</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" class="measured">Film</th><td id="measuredX"></td><td id="measuredY"></td></tr>
+              <tr><th scope="row" class="predicted">Modell</th><td id="modelX"></td><td id="modelY"></td></tr>
+              <tr><th scope="row">RMS-Fehler</th><td id="errorX"></td><td id="errorY"></td></tr>
+            </tbody>
+          </table>
+          <p class="footnote">Der Ursprung liegt links oben im Bild von 320 × 240 Pixeln. Der RMS-Fehler ist die Wurzel aus dem Mittelwert der 45 quadrierten Abweichungen je Achse. <a href="TECHNIK.md" target="_blank" rel="noopener">Messverfahren</a></p>
+        </div>
+        <figure>
+          <div class="sequence">
+            <img src="archive/hunter-messreihe.jpg" alt="Folge von 45 Aufnahmen eines Ballwechsels mit eingezeichneter Modellkurve und markiertem Lichtpunkt." width="1600" height="2160" loading="lazy">
+            <svg viewBox="0 0 320 240" fill="none" aria-hidden="true">
+              <path id="prediction" stroke-width="1"/>
+              <circle id="spot" r="6" stroke-width="1.25"/>
+              <circle id="model" r="2.1" stroke="#132b1c" stroke-width=".7"/>
+            </svg>
+          </div>
+          <input type="range" id="frame-range" min="0" max="44" value="18" aria-label="Messbild auswählen">
+          <div class="frame-controls">
+            <button id="frame-prev" aria-label="Vorheriges Messbild">←</button>
+            <output id="frame-label" for="frame-range"></output>
+            <button id="frame-next" aria-label="Nächstes Messbild">→</button>
+            <label><input id="overlay" type="checkbox" checked> Markierungen</label>
+          </div>
+        </figure>
+      </div>
+      <div class="reel">
+        <h3>T42 <span>2011 · Werkstatt</span></h3>
+        <div class="frames">
+          <figure>
+            <button class="plate" data-view="T42 · 01:25" aria-label="Bild des Messplatzes vergrößern">
+              <img src="archive/t42-85.jpg" loading="lazy" width="640" height="360" alt="Messplatz mit Oszilloskop, Netzteilen und angeschlossenen Messleitungen.">
+            </button>
+            <figcaption><a href="https://www.youtube.com/watch?v=K11UE_SLoRI&amp;t=85s" target="_blank" rel="noopener">01:25</a> Am Messplatz. Zwei Leitungen führen zum Hameg, auf dem bereits Platz und Netz stehen.</figcaption>
+          </figure>
+          <figure>
+            <button class="plate" data-view="T42 · 02:08" aria-label="Bild der Relaisspule vergrößern">
+              <img src="archive/t42-128.jpg" loading="lazy" width="640" height="360" alt="Kupferfarbene Wicklung im durchsichtigen Relaisgehäuse neben roten und grünen Leuchtdioden.">
+            </button>
+            <figcaption><a href="https://www.youtube.com/watch?v=K11UE_SLoRI&amp;t=128s" target="_blank" rel="noopener">02:08</a> Unter der blauen Haube ist die Wicklung der Relaisspule zu erkennen. Davor sitzen Leuchtdioden.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="reel">
+        <h3>MEGA <span>2011 · Fertiger Aufbau</span></h3>
+        <div class="frames">
+          <figure>
+            <button class="plate" data-view="MEGA · 00:28" aria-label="Bild des fertigen T42 vergrößern">
+              <img src="archive/mega-28.jpg" loading="lazy" width="640" height="360" alt="Zwei silberfarbene Handgeräte auf der transparenten Abdeckung der Schaltung.">
+            </button>
+            <figcaption><a href="https://www.youtube.com/watch?v=r92nPSJMztY&amp;t=28s" target="_blank" rel="noopener">00:28</a> Die beiden Handgeräte liegen auf der transparenten Abdeckung der Elektronik.</figcaption>
+          </figure>
+          <figure>
+            <button class="plate" data-view="MEGA · 00:42" aria-label="Bild des Hameg HM 207 vergrößern">
+              <img src="archive/mega-42.jpg" loading="lazy" width="640" height="360" alt="Das grüne Spielfeld im roten Raster des HM 207 mit dem Ball am rechten Rand.">
+            </button>
+            <figcaption><a href="https://www.youtube.com/watch?v=r92nPSJMztY&amp;t=42s" target="_blank" rel="noopener">00:42</a> Die grüne Linie reicht fast bis an den Glasrand. Rechts leuchtet die Kontrolllampe des HM 207.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="spread sound">
+        <figure>
+          <button class="plate" data-view="MEGA · T42" aria-label="Foto der T42-Handgeräte vergrößern">
+            <img src="archive/t42_05.jpg" width="2048" height="1365" loading="lazy" alt="Zwei Personen bedienen vor dem Hameg-Oszilloskop die T42-Handgeräte mit roten Tastern.">
+            <svg aria-hidden="true"><use href="#expand"/></svg>
+          </button>
+          <figcaption><span>MEGA · T42</span> Die Handgeräte im Spiel. <a class="ref" href="#q7">7</a></figcaption>
+        </figure>
+        <div class="story">
+          <h3>Woher kommt das Klacken?</h3>
+          <p>Unter dem Finger federt ein Taster zurück. In der Schaltung zieht eine stromdurchflossene Spule den Anker des Relais an. Die Kontakte wechseln, beim Abschalten fällt der Anker zurück. Die unterschiedlichen Anschläge liegen zeitlich dicht beieinander.</p>
+          <p>MEGA beschreibt fünf Relaisgruppen, die beim T42 unter anderem Aufschlag, Rückschlag, Netztreffer und Spielerwechsel hörbar machen. Ein einzelnes Geräusch im Film kann mehrere dieser Vorgänge und den Raumklang enthalten. Die Tonspuren dokumentieren den Klang der Nachbauten. Für 1958 fehlt hier eine Vergleichsaufnahme. <a class="ref" href="#q7">7</a> <a class="ref" href="#q9">9</a> <a class="ref" href="#q10">10</a></p>
+        </div>
+      </div>
+      <div class="spread listening" id="ton">
+        <div>
+          <h3>Sechs Schaltgeräusche</h3>
+          <p>Ein Klick spielt den Ausschnitt aus William Hunters Film ab. Die Zeiten geben den Beginn auf der Tonspur an. Die Benennungen beruhen auf dem Vergleich mit dem Bild. <a class="ref" href="#q9">9</a></p>
+        </div>
+        <div>
+          <div id="samples"></div>
+          <p class="sample-note" aria-live="polite">Jede Kurve zeigt die Spitzenpegel eines Ausschnitts, auf dessen höchsten Wert normiert. Die Dauer steht rechts.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <p class="label">04 &nbsp; / &nbsp; Chronik</p>
+      <h2>Ein Spiel verschwindet</h2>
+      <dl class="timeline">
+        <dt>1959</dt><dd>Ein Jahr nach der Premiere kehrt das Spiel als <i>Computer Tennis</i> mit größerem Schirm zurück. Auf dem Mond fliegt der Ball höher, auf dem Jupiter sinkt er schneller. Danach zerlegt das Labor den Aufbau und nutzt die Geräte für andere Projekte. <a class="ref" href="#q1">1</a> <a class="ref" href="#q2">2</a></dd>
+        <dt>1976</dt><dd>Im Patentstreit um Magnavox wird Higinbothams Entwurf wieder interessant. Seine Aussage und seine Notizen sind wichtige Zeugnisse, die Jahre nach dem ersten Besuchertag entstanden. <a class="ref" href="#q4">4</a></dd>
+        <dt>1997</dt><dd>Zum 50. Geburtstag des Labors rekonstruiert ein Team um Peter Takacs das Spiel. Ein Donner Model 30 ist nicht aufzutreiben. Halbleiterverstärker übernehmen die Aufgaben der Röhrenschaltung. Die Spannungsspitzen der Relais machen den neuen Bauteilen zu schaffen. <a class="ref" href="#q5">5</a></dd>
+        <dt>2008</dt><dd>Zum 50. Geburtstag des Spiels verschwindet mitten in der Vorführung die Platzlinie. Das Team tauscht einen defekten Oszillatorchip aus. Nach 25 Minuten läuft der Ballwechsel wieder. <a class="ref" href="#q6">6</a></dd>
+        <dt>2010–11</dt><dd>Takacs berichtet von der Arbeit an einem restaurierten Donner Model 3400. Unabhängig davon stellt das Museum of Electronic Games &amp; Art im Mai 2011 seinen analogen Nachbau T42 fertig. Die Bezeichnung klingt auf Englisch wie „tea for two“. <a class="ref" href="#q5">5</a> <a class="ref" href="#q7">7</a></dd>
+      </dl>
+      <div class="spread explanation">
+        <h3>Das erste Videospiel?</h3>
+        <p>Das hängt von der Definition ab. Goldsmith und Mann ließen 1948 ein Röhrenzielspiel mit aufgelegten Zielbildern patentieren. 1951 spielte der Nimrod mit Lampen gegen Menschen, 1952 lief <i>OXO</i> auf dem Rechner EDSAC. In Brookhaven kamen die Bewegung in Echtzeit, zwei getrennte Handgeräte und ein vollständig elektronisch gezeichnetes Spielfeld zusammen. Ein Fernsehbild mit Rasterzeilen brauchte das Spiel dafür nicht. <a class="ref" href="#q1">1</a></p>
+      </div>
+    </section>
+
+    <section id="quellen">
+      <p class="label">05 &nbsp; / &nbsp; Nachweise</p>
+      <h2>Quellen und Bildrechte</h2>
+      <ol class="sources">
+        <li id="q1"><strong>Brookhaven National Laboratory</strong><div><a target="_blank" rel="noopener" href="https://www.bnl.gov/about/history/firstvideo.php">The First Video Game?</a> Historischer Überblick, Schaltungsprinzip und Vorgeschichte.</div></li>
+        <li id="q2"><strong>Raiford Guins</strong><div><a target="_blank" rel="noopener" href="https://www.museumofplay.org/blog/following-the-bouncing-ball-tennis-for-two-at-the-strong/">Following the Bouncing Ball</a> · The Strong National Museum of Play. Fotos, Laborbuch und Probleme beim Wiederaufbau. Siehe auch <a target="_blank" rel="noopener" href="https://ourdigitalheritage.org/hostedArchives/playitagain/the-william-a-higinbotham-game-studies-collection/index.html">The William A. Higinbotham Game Studies Collection</a>.</div></li>
+        <li id="q3"><strong>Brookhaven · Zeichnungen</strong><div><a target="_blank" rel="noopener" href="https://www.bnl.gov/about/docs/videogameschematic2.jpg">EH1-900-1-3 · Rechenschaltung</a> und <a target="_blank" rel="noopener" href="https://www.bnl.gov/about/docs/videogameschematic1.jpg">EH1-900-2-3 · Elektronischer Umschalter</a>. Die Detailansicht verwendet die mitgelieferte Datei <i>schaltplan.png</i>.</div></li>
+        <li id="q4"><strong>William A. Higinbotham</strong><div><a target="_blank" rel="noopener" href="https://www.bnl.gov/about/docs/higinbotham_notes.pdf">Notizen</a> und <a target="_blank" rel="noopener" href="https://www.bnl.gov/about/docs/higinbotham_deposition.pdf">Aussage von 1976</a> · Digitalisate, PDF.</div></li>
+        <li id="q5"><strong>Peter Takacs · 2010</strong><div><a target="_blank" rel="noopener" href="https://scienceblogs.com/brookhaven/2010/12/14/resurrecting-one-of-the-worlds">Resurrecting One of the World’s 1st Video Games</a> · Bericht des am Nachbau beteiligten Physikers.</div></li>
+        <li id="q6"><strong>Brookhaven · 2008</strong><div>Diane Greenberg, <a target="_blank" rel="noopener" href="https://www.bnl.gov/newsroom/news.php?a=1964">Celebrating ‘Tennis for Two’</a> · Bericht vom Jubiläum. Peter Takacs, <a target="_blank" rel="noopener" href="https://www.osti.gov/biblio/987603">First Video Game</a> · Film im US-Energiearchiv OSTI.</div></li>
+        <li id="q7"><strong>MEGA · T42</strong><div><a target="_blank" rel="noopener" href="https://www.m-e-g-a.org/research-education/research/t42-tennis-for-two/">T42 – Tennis for Two</a> · Museum of Electronic Games &amp; Art. Spielablauf, Relais, Aufbau und Foto <i>t42_05.jpg</i>.</div></li>
+        <li id="q8"><strong>Brookhaven · Titelbild</strong><div><a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Tennis_For_Two_on_a_DuMont_Lab_Oscilloscope_Type_304-A.jpg">Tennis For Two on a DuMont Lab Oscilloscope Type 304-A</a> · Als Bildschirmfoto von 2013 bei Wikimedia Commons erfasst.</div></li>
+        <li id="q9"><strong>William Hunter · 2007</strong><div><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=6PG2mdU_i8k">Tennis for Two – The Original Video Game</a> · Drei Standbilder und 45 Messbilder mit einblendbarer Modellkurve. Für die Simulation und die Hörproben wurden kurze Tonausschnitte auf Mono gemischt, gefiltert, an den Rändern ein- und ausgeblendet und als MP3 gespeichert. <a target="_blank" rel="noopener" href="https://commons.wikimedia.org/wiki/File:Tennis_for_Two_-_The_Original_Video_Game.webm">Quellennachweis</a> · <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</div></li>
+        <li id="q10"><strong>MEGA · 2011</strong><div><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=K11UE_SLoRI">T42 – Tennis for Two 2011</a> und <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=r92nPSJMztY">Tennis for Two 2011 (final)</a> · Je zwei Standbilder aus den Werkstatt- und Spielaufnahmen des Museums.</div></li>
+      </ol>
+      <a class="back" href="#anfang">Zum Anfang ↑</a>
+    </section>
+  </article>
+</main>
+<dialog id="viewer" aria-labelledby="picture-title">
+  <div class="bar">
+    <h3 id="picture-title"></h3>
+    <div class="tools">
+      <button id="minus" aria-label="Verkleinern">−</button>
+      <button id="fit" title="Gesamtansicht" aria-label="Gesamtansicht"><output id="scale">100 %</output></button>
+      <button id="plus" aria-label="Vergrößern">+</button>
+      <button id="close" aria-label="Schließen">×</button>
+    </div>
+  </div>
+  <div id="viewport" aria-label="Bild mit Pfeiltasten verschieben oder mit Plus und Minus zoomen" tabindex="0" role="group">
+    <img alt="" draggable="false">
+  </div>
+  <div id="detail-list" aria-label="Ausschnitte im Schaltplan"></div>
+  <p class="hint">Ziehen zum Verschieben · Mausrad oder zwei Finger zum Zoomen</p>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111414">
+  <title>Tennis for Two · 1958</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="circuit.css">
+  <link rel="stylesheet" href="finish.css">
+  <script defer src="physics.js"></script>
+  <script defer src="ai.js"></script>
+  <script defer src="sound.js"></script>
+  <script defer src="instrument.js"></script>
+  <script defer src="display.js"></script>
+  <script defer src="controls.js"></script>
+  <script defer src="circuit.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="mast">
+    <h1><svg class="logo" viewBox="0 0 48 36" aria-hidden="true"><path d="M1 18h6c5 0 5-15 10-15s7 30 13 30 6-15 11-15h6"/><path d="M5 18h38" opacity=".23" stroke-width="1" stroke-dasharray="2 3"/></svg>Tennis for Two <span>1958</span></h1>
+    <nav aria-label="Ansicht">
+      <button data-tab="play" aria-current="page"><i data-icon="screen"></i>Simulation</button>
+      <button data-tab="lab"><i data-icon="chip"></i>Schaltung</button>
+      <button data-tab="history"><i data-icon="book"></i>Archiv</button>
+    </nav>
+    <div class="tools">
+      <button class="icon" id="sound" aria-label="Ton ausschalten" title="Ton ausschalten (M)"><i data-icon="speaker"></i></button>
+      <button class="icon" id="helpBtn" aria-label="Spielanleitung" title="Spielanleitung (H)"><i data-icon="help"></i></button>
+      <span class="divider"></span>
+      <button class="icon" id="fullscreen" title="Vollbild (F)" aria-label="Vollbild"><i data-icon="expand"></i></button>
+    </div>
+  </header>
+  <main>
+    <section id="play" class="view" aria-label="Simulation">
+      <div id="bench">
+        <svg id="cables" aria-hidden="true"></svg>
+        <div class="player left">
+          <svg id="paddle0" viewBox="0 0 360 224" role="group" aria-label="Handgerät Spieler 1"></svg>
+          <div class="keys"><span><kbd>A</kbd><kbd>D</kbd> Winkel</span><span><kbd>S</kbd> Schlag</span></div>
+        </div>
+        <svg id="scope" viewBox="0 0 600 790" role="group" aria-label="Oszilloskop Hameg HM 207"></svg>
+        <div class="player right">
+          <svg id="paddle1" viewBox="0 0 360 224" role="group" aria-label="Handgerät Spieler 2"></svg>
+          <div class="keys"><span><kbd>←</kbd><kbd>→</kbd> Winkel</span><span><kbd>↓</kbd> Schlag</span></div>
+          <button class="aiLevel" id="aiLevel" hidden title="Spielstärke wählen"><i data-icon="settings"></i><span>KI · Mittel</span></button>
+        </div>
+      </div>
+    </section>
+    <section class="view" id="lab" hidden aria-label="Analoge Schaltung">
+      <div class="transport">
+        <button id="pause"><i data-icon="pause"></i><span>Pause</span></button>
+        <button id="step"><i data-icon="step"></i>10 ms</button>
+        <button data-strike="0">Schlag 1</button><button data-strike="1">Schlag 2</button>
+        <output id="clock">0,00 s</output>
+      </div>
+      <div id="electronics"></div>
+    </section>
+    <section class="view" id="history" hidden aria-label="Historisches Archiv"><iframe title="Tennis for Two im historischen Kontext" data-src="archive.html"></iframe></section>
+  </main>
+  <footer class="toolbar">
+    <div class="status"><span class="pilot"></span><span id="status">Bereit</span><output id="score" hidden></output></div>
+    <div class="actions">
+      <button id="solo" title="Gegen die KI spielen"><i data-icon="bot"></i><span>Gegen KI</span></button>
+      <button id="demo"><i data-icon="play"></i><span>Demo</span></button>
+      <button id="shift"><i data-icon="swap"></i><span>Aufschlag wechseln</span></button>
+      <button id="reset"><i data-icon="reset"></i><span>Neuer Ball</span></button>
+    </div>
+    <div class="options">
+      <button id="zoom"><i data-icon="zoom"></i><span>Röhre vergrößern</span></button>
+      <span class="divider"></span>
+      <button class="icon" id="options" title="Einstellungen" aria-label="Einstellungen"><i data-icon="settings"></i></button>
+    </div>
+  </footer>
+  <div id="tip" hidden></div>
+  <dialog id="help" aria-labelledby="helpTitle">
+    <button class="close icon" aria-label="Schließen"><i data-icon="close"></i></button>
+    <small>SPIELANLEITUNG</small>
+    <h2 id="helpTitle">Ein Drehknopf, ein Taster</h2>
+    <p>Wählt am großen Drehknopf den Abschlagwinkel. Zieht nach oben oder rechts für einen höheren Ball. Der rote Taster schlägt auf. Während der Vorführung könnt ihr mit einem Schlag sofort ein eigenes Spiel beginnen.</p>
+    <p>Sobald der Ball das Netz überquert, darf die Gegenseite zurückschlagen. Ihr könnt direkt aus der Luft oder nach dem Aufprall spielen. Zu zweit zählt ihr die Punkte selbst.</p>
+    <p>Mit <b>Gegen KI</b> spielst du links. Die KI dreht den rechten Knopf und schlägt selbst. Nur in diesem Modus zählt die Anzeige unten die gewonnenen Ballwechsel. Unter Einstellungen kannst du die Spielstärke und das Tempo der Drehknöpfe ändern.</p>
+    <table><thead><tr><th></th><th>Winkel</th><th>Schlag</th></tr></thead><tbody>
+      <tr><th>Spieler 1</th><td><kbd>A</kbd><kbd>D</kbd></td><td><kbd>S</kbd></td></tr>
+      <tr><th>Spieler 2</th><td><kbd>←</kbd><kbd>→</kbd></td><td><kbd>↓</kbd></td></tr>
+    </tbody></table>
+    <h3>Am Oszilloskop</h3>
+    <p>Tippt auf das Glas zum Vergrößern. Zieht am Regler, nutzt das Mausrad oder die Pfeiltasten. Ein Doppelklick stellt einen Regler zurück. Die Buchsen lassen sich umstecken. Im X-Y-Betrieb bleibt die interne Zeitbasis außer Betrieb.</p>
+    <p>Wenn die Spur verschwindet, stellt über <b>Einstellungen</b> den Abgleich wieder her. Unter <b>Schaltung</b> könnt ihr die Relais im Einzelschritt beobachten.</p>
+    <p class="shortcuts"><kbd>R</kbd> Neuer Ball <kbd>Z</kbd> Zoom <kbd>M</kbd> Ton <kbd>F</kbd> Vollbild</p>
+  </dialog>
+  <dialog id="prefs" aria-labelledby="prefsTitle">
+    <button class="close icon" aria-label="Schließen"><i data-icon="close"></i></button>
+    <small>SIMULATION</small><h2 id="prefsTitle">Einstellungen</h2>
+    <label>Spielmodus<select id="mode"><option value="duo">Zwei Spieler</option><option value="solo">Gegen KI</option><option value="auto">Vorführung</option></select></label>
+    <label>KI-Spielstärke<select id="level"><option value="easy">Leicht</option><option value="normal" selected>Mittel</option><option value="hard">Schwer</option></select></label>
+    <div class="speed-line">
+      <label for="speed">Drehtempo · A / D und ← / → <output id="speedValue" for="speed">53 °/s</output></label>
+      <input id="speed" type="range" min="10" max="180" step="1" value="53">
+      <div><span>Fein</span><button type="button" id="speedDefault">Standard · 53 °/s</button><span>Schnell</span></div>
+    </div>
+    <label>Geräteansicht<select id="model"><option value="hm">Hameg HM 207</option><option value="du">DuMont 304-A · Schirm</option></select></label>
+    <label>Schwerkraft<select id="gravity"><option value="1">Erde · 1958</option><option value="0.165">Mond · 1959</option><option value="2.53">Jupiter · 1959</option></select></label>
+    <label>Leuchtspur<select id="phosphor"><option value="green">Grün · T42</option><option value="blue">Blauweiß · Film</option></select></label>
+    <label>Nachleuchten<select id="persistence"><option value="long">Filmspur</option><option value="short">P1 · kurz</option><option value="dual">Zweistufig · 75 / 350 ms</option></select></label>
+    <label>Strahlunruhe<select id="ripple"><option value="on">36 Hz · mit Netzbrumm</option><option value="off">Stabiles Bild</option></select></label>
+    <label>Filmkorn<select id="grain"><option value="moving">Bewegt</option><option value="still">Statisch</option><option value="off">Aus</option></select></label>
+    <label>Zeitmaßstab<select id="rate"><option value="1">Echtzeit</option><option value="0.5">Zeitlupe · 0,5×</option><option value="0.1">Zeitlupe · 0,1×</option></select></label>
+    <details id="trim">
+      <summary>Laborabgleich und Spielregeln</summary>
+      <p class="detail">Die Potis ändern die Vergleichsspannungen und die Ladung beider Handgeräte. 100 % entspricht dem Grundabgleich. Bei geringer Schlagkraft kann ein hohes Netz unerreichbar sein. Änderungen legen den Ball neu auf.</p>
+      <label>Platzlänge <input id="length" type="range" min="80" max="110" value="100"><output for="length">100 %</output></label>
+      <label>Netzhöhe <input id="netHeight" type="range" min="80" max="110" value="100"><output for="netHeight">100 %</output></label>
+      <label>Schlagkraft <input id="power" type="range" min="80" max="100" value="100"><output for="power">100 %</output></label>
+      <label>Spielende<select id="rules"><option value="auto">Feldrand · automatisch</option><option value="manual">2. Aufprall · manuell</option></select></label>
+      <p class="detail">Die manuelle Variante folgt der Gesamtanalyse. Nach dem zweiten Aufprall, Netzfehler oder Aus drückst du „Neuer Ball“ oder R. Die Vorführung läuft immer automatisch.</p>
+      <button id="defaults">Grundabgleich wiederherstellen</button>
+    </details>
+    <button id="calibrate"><i data-icon="reset"></i>Oszilloskop neu abgleichen</button>
+    <p class="detail">Die Hauptansicht folgt dem Hameg HM 207 des T42-Nachbaus. Die DuMont-Ansicht zeigt den oberen Bedienteil des 304-A aus dem Archivfoto. Ein Gerätewechsel stellt den X-Y-Abgleich wieder her.</p>
+  </dialog>
+  <div id="emulsion" aria-hidden="true"></div>
+  <noscript>Bitte aktiviere JavaScript, um die Simulation zu starten.</noscript>
+</body>
+</html>
