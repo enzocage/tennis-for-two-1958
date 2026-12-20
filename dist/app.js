@@ -34,6 +34,7 @@
   let view='play', mode='duo', paused=false, loaded=false, muted=false, zoomed=false;
   let previous=performance.now(), readyTime=0, target=.71, round=0;
   let rate=1, keyCarry=[0,0], dirty=true, speed=53;
+  let takingOver=false;
   const panel=new Panel(m,takeOver,()=>{crt.clear();dirty=true;});
   const cfg=panel.settings;
   function onEvent(name,side) {
@@ -50,7 +51,9 @@
       target=[.7,.58,.77,.62,.75,.66][round%6];
       if(!held.has(side))flashed[side]=m.time+.11;
     }
-    Sound.play(name,side);
+    // Taking over the demo repositions the ball. Only the physical button
+    // should be audible on that first stroke.
+    if(name!=='reset'||!takingOver)Sound.play(name,side);
     dirty=true;
   }
   function status(){
@@ -136,7 +139,9 @@
   }
   function takeOver(side,angle=false) {
     if(mode==='auto'){
-      setMode('duo'); m.reset(side);
+      setMode('duo');
+      takingOver=true;
+      try {m.reset(side);} finally {takingOver=false;}
     }
     if(view==='play'&&paused)pause(false);
   }
