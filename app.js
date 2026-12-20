@@ -25,6 +25,7 @@
     el.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[name]+'"/></svg>';
   }
   $$('[data-icon]').forEach(i=>icon(i,i.dataset.icon));
+  const {t}=Locale;
   Instrument.create();
   const crt=new CRT(), m=new TennisMachine(onEvent), bot=new TennisAI();
   const points=[0,0];
@@ -69,13 +70,14 @@
     else if(m.turn<0)s='Ball im Spiel';
     else {
       const who=mode==='solo'?(m.turn===1?'KI':'Du'):'Spieler '+(1+m.turn);
-      s=(m.state==='ready'?'Aufschlag · ':'Am Zug · ')+who;
+      s=(m.state==='ready'?'Aufschlag':'Am Zug')+' · '+who;
     }
+    s=t(s);
     if($('#status').textContent!==s)$('#status').textContent=s;
     $('.status').classList.toggle('stopped',paused||(!cfg.intensity&&view==='play'));
   }
   function showScore(){
-    $('#score').textContent='Du '+points[0]+' : '+points[1]+' KI';
+    $('#score').textContent=t('Du')+' '+points[0]+' : '+points[1]+' '+t('KI');
   }
   function officiate(active){
     if(active && mode==='auto')setMode('duo');
@@ -83,19 +85,19 @@
     ump=active?new MatchOfficial(new TennisScore(),call=>{
       RefereeSound.play(call.cue);
       UmpirePanel.show(ump,mode==='solo');
-      $('#reset span').textContent=call.cue==='match'?'Revanche':'Weiter';
+      $('#reset span').textContent=t(call.cue==='match'?'Revanche':'Weiter');
       $('#reset').setAttribute('aria-label',$('#reset span').textContent);
     }):null;
     document.body.classList.toggle('match',active);
     $('#tournament').setAttribute('aria-pressed',active);
-    $('#tournament').title=active?'Turnier beenden (T)':'Turnier mit Schiedsrichter (T)';
+    $('#tournament').title=t(active?'Turnier beenden (T)':'Turnier mit Schiedsrichter (T)');
     $('#officiating').value=active?'on':'off';
     $('#rules').disabled=active;
     $('#score').hidden=active||mode!=='solo';
     $('#shift').hidden=active;
     $('#reset').disabled=false;
-    $('#reset span').textContent='Neuer Ball';
-    $('#reset').setAttribute('aria-label','Neuer Ball');
+    $('#reset span').textContent=t('Neuer Ball');
+    $('#reset').setAttribute('aria-label',t('Neuer Ball'));
     if(active)UmpirePanel.show(ump,mode==='solo');
     else $('#refLive').textContent='';
     m.manualReset=active||mode!=='auto'&&$('#rules').value==='manual';
@@ -106,36 +108,47 @@
     if(ump.score.winner!==null)return officiate(true);
     ump.ready();
     $('#ruling').classList.remove('announcing');
-    $('#reset span').textContent='Neuer Ball';
-    $('#reset').setAttribute('aria-label','Neuer Ball');
+    $('#reset span').textContent=t('Neuer Ball');
+    $('#reset').setAttribute('aria-label',t('Neuer Ball'));
     m.reset(ump.score.server);
   }
   function setMode(next) {
     const auto=next==='auto', solo=next==='solo';
-    allUp();bot.reset();
+    allUp();if(solo)panel.cancelAI();bot.reset();
     points.fill(0);showScore();
     mode=next; $('#mode').value=mode;
     m.manualReset=!auto&&$('#rules').value==='manual';
     document.body.classList.toggle('solo',solo);
     $('#score').hidden=!solo;
     $('#aiLevel').hidden=!solo;
-    $('#player-title-1 text').textContent=solo?'KI-GEGNER':'SPIELER 2';
-    $('#paddle1').setAttribute('aria-label',solo?'Handgerät des KI-Gegners':'Handgerät Spieler 2');
+    updateModeLabels();
     $('#paddle1').setAttribute('aria-disabled',solo);
     $$('#paddle1 .interactive').forEach(el=>el.tabIndex=solo?-1:0);
     $('[data-strike="1"]').disabled=solo;
-    $('#solo span').textContent=solo?'Zu zweit':'Gegen KI';
-    $('#solo').title=solo?'Zu zweit spielen':'Gegen die KI spielen';
     icon($('#solo i'),solo?'pad':'bot');
     $('#solo').setAttribute('aria-pressed',solo);
-    $('#demo span').textContent=auto?'Selbst spielen':'Demo';
-    $('#demo').setAttribute('aria-label',auto?'Selbst spielen':'Vorführung starten');
-    $('#demo').title=auto?'Selbst spielen':'Vorführung starten';
     icon($('#demo i'),auto?'pad':'play');
     $('#demo').setAttribute('aria-pressed',auto);
     if(ump)officiate(!auto);
     readyTime=m.time;
     status();
+  }
+  function updateModeLabels(){
+    const solo=mode==='solo', auto=mode==='auto';
+    for(let i=0;i<2;i++){
+      const label=solo&&i?t('KI-Gegner'):t('Spieler')+' '+(i+1);
+      $('#player-title-'+i+' text').textContent=label.toLocaleUpperCase(Locale.code);
+      paddle[i].setAttribute('aria-label',label);
+      paddle[i].querySelector('.hit').setAttribute('aria-label',t('Schlag')+' · '+label);
+      paddle[i].querySelector('[data-id]').setAttribute('aria-label',t('Winkel')+' · '+label);
+      paddle[i].querySelector('.hit-label').textContent=t('Schlag').toLocaleUpperCase(Locale.code);
+    }
+    $('#solo span').textContent=t(solo?'Zu zweit':'Gegen KI');
+    $('#solo').title=t(solo?'Zu zweit spielen':'Gegen die KI spielen');
+    $('#solo').setAttribute('aria-label',$('#solo').title);
+    $('#demo span').textContent=t(auto?'Selbst spielen':'Demo');
+    $('#demo').title=t(auto?'Selbst spielen':'Vorführung starten');
+    $('#demo').setAttribute('aria-label',$('#demo').title);
   }
   function takeOver(side,angle=false) {
     if(mode==='auto'){
@@ -145,8 +158,11 @@
     }
     if(view==='play'&&paused)pause(false);
   }
-  function strike(side,src) {
-    if(held.has(side)||mode==='solo'&&side===1)return;
+  function strike(side,src,time) {
+    // Resolve a crossing or bounce up to the input timestamp, even when the
+    // display hasn't painted that instant yet. Never advance that time twice.
+    if(held.has(side)||mode==='solo'&&side===1||$('dialog[open]')||document.hidden||view==='history')return;
+    if(!paused)simulateTo(time);
     if(ump?.intercept(m,side))return;
     takeOver(side);
     held.set(side,src);paddle[side].classList.add('pressed');
@@ -163,15 +179,15 @@
   const unlock=()=>{Sound.unlock();if(ump)RefereeSound.unlock();};
   document.addEventListener('pointerdown',unlock,true);
   document.addEventListener('keydown',unlock,true);
-  addEventListener('blur',allUp);
+  addEventListener('blur',()=>{allUp();panel.cancel();});
   function bindHit(el,side) {
     el.addEventListener('pointerdown',e=>{
       if(e.button!==0)return;
-      e.preventDefault();el.setPointerCapture(e.pointerId);strike(side,e.pointerId);
+      e.preventDefault();el.setPointerCapture(e.pointerId);strike(side,e.pointerId,e.timeStamp);
     });
     for(const action of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(action,e=>release(side,e.pointerId));
     el.addEventListener('keydown',e=>{
-      if([' ','Enter'].includes(e.key)){e.preventDefault();if(!e.repeat)strike(side,e.code);}
+      if([' ','Enter'].includes(e.key)){e.preventDefault();if(!e.repeat)strike(side,e.code,e.timeStamp);}
     });
     el.addEventListener('keyup',e=>release(side,e.code));
   }
@@ -201,14 +217,14 @@
   function updateSpeed(){
     speed=Number($('#speed').value);
     $('#speedValue').textContent=speed+' °/s';
-    $('#speed').setAttribute('aria-valuetext',speed+' Grad pro Sekunde');
+    $('#speed').setAttribute('aria-valuetext',speed+' °/s');
   }
   $('#speed').value=loadPref('speed',53);updateSpeed();
   $('#speed').oninput=()=>{updateSpeed();savePref('speed',speed);};
   $('#speedDefault').onclick=()=>{$('#speed').value=53;$('#speed').oninput();};
   function updateLevel(){
     bot.difficulty=$('#level').value;
-    $('#aiLevel span').textContent='KI · '+$('#level').selectedOptions[0].textContent;
+    $('#aiLevel span').textContent=t('KI')+' · '+$('#level').selectedOptions[0].textContent;
     bot.reset();
   }
   $('#level').value=loadPref('level','normal');
@@ -264,7 +280,7 @@
   function zoom() {
     panel.hide();zoomed=!zoomed;
     Instrument.setView(!!cfg.duMont,zoomed);
-    const label=zoomed?'Gerät anzeigen':'Röhre vergrößern';
+    const label=t(zoomed?'Gerät anzeigen':'Röhre vergrößern');
     icon($('#zoom i'),zoomed?'unzoom':'zoom');
     $('#zoom span').textContent=label;
     $('#glassBtn').setAttribute('aria-label',label);
@@ -275,16 +291,16 @@
   $('#zoom').onclick=$('#glassBtn').onclick=zoom;
   $('#glassBtn').onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();zoom();}};
   $('#glassBtn').onpointerenter=e=>{
-    if(e.pointerType==='mouse')panel.show(e.target,zoomed?'Gerät anzeigen':'Röhre vergrößern','Z','',1300);
+    if(e.pointerType==='mouse')panel.show(e.target,t(zoomed?'Gerät anzeigen':'Röhre vergrößern'),'Z','',1300);
   };
   $('#glassBtn').onpointerleave=panel.hide;
   const retroButton=$('#retroSound');
   function setRetro(on){
     Sound.setRetro(on);
     retroButton.setAttribute('aria-pressed',String(on));
-    retroButton.title=on?'Zurück zum Originalton (B)':'Retro Sound · Sinustöne und 10 % Originalton (B)';
+    retroButton.title=(on?t('Originalton'):t('Retro Sound')+' · 5 % '+t('Originalton'))+' (B)';
   }
-  setRetro(loadPref('retroSound','off')==='on');
+  setRetro(loadPref('retroSound','on')==='on');
   retroButton.onclick=()=>{
     const on=retroButton.getAttribute('aria-pressed')!=='true';
     Sound.unlock();
@@ -294,7 +310,7 @@
   $('#sound').onclick=()=>{
     muted=!muted;Sound.mute(muted);RefereeSound.mute(muted);
     icon($('#sound i'),muted?'silent':'speaker');
-    $('#sound').title=muted?'Ton einschalten (M)':'Ton ausschalten (M)';
+    $('#sound').title=t(muted?'Ton einschalten (M)':'Ton ausschalten (M)');
     $('#sound').setAttribute('aria-label',$('#sound').title);
   };
   $('#fullscreen').onclick=async()=>{
@@ -308,11 +324,11 @@
   document.addEventListener('fullscreenchange',()=>{
     const full=!!document.fullscreenElement;
     icon($('#fullscreen i'),full?'shrink':'expand');
-    $('#fullscreen').title=full?'Vollbild verlassen (F)':'Vollbild (F)';
+    $('#fullscreen').title=t(full?'Vollbild verlassen (F)':'Vollbild (F)');
     $('#fullscreen').setAttribute('aria-label',$('#fullscreen').title);
   });
   function dialog(id){
-    allUp();panel.hide();$(id).showModal();
+    allUp();panel.cancel();panel.hide();$(id).showModal();
   }
   $('#helpBtn').onclick=()=>dialog('#help');
   $('#options').onclick=()=>dialog('#prefs');
@@ -327,7 +343,7 @@
   function pause(on) {
     paused=on;
     icon($('#pause i'),paused?'play':'pause');
-    $('#pause span').textContent=paused?'Weiter':'Pause';
+    $('#pause span').textContent=t(paused?'Weiter':'Pause');
     status();
   }
   $('#pause').onclick=()=>pause(!paused);
@@ -336,7 +352,7 @@
     if(view===next)return;
     const frame=$('#history iframe');
     if(view==='history')frame.contentWindow?.postMessage('stop-audio','*');
-    allUp();panel.hide();view=next;
+    allUp();panel.cancel();panel.hide();view=next;
     $$('nav button').forEach(btn=>{
       if(btn.dataset.tab===view)btn.setAttribute('aria-current','page');
       else btn.removeAttribute('aria-current');
@@ -347,18 +363,19 @@
     $('.options .divider').hidden=view!=='play';
     Sound.room(view!=='history'&&!!cfg.intensity);
     if(view==='history'&&!frame.hasAttribute('src'))frame.src=frame.dataset.src;
-    if(view==='lab'&&!loaded){Circuit.mount($('#electronics'),m);loaded=true;}
+    if(view==='lab'&&!loaded){Circuit.mount($('#electronics'),m);Locale.mount($('#electronics'));refreshLabels();loaded=true;}
     if(view==='play'){pause(false);Instrument.cables();}
     dirty=true;refresh(0);
   }
   $$('nav button').forEach(b=>b.onclick=()=>selectTab(b.dataset.tab));
   $('#shift').setAttribute('aria-label','Aufschlag wechseln');
-  $('#reset').setAttribute('aria-label','Neuer Ball');
+  $('#reset').setAttribute('aria-label',t('Neuer Ball'));
   $('#zoom').setAttribute('aria-label','Röhre vergrößern');
   const strikes={KeyS:0,ArrowDown:1};
   const turnKeys=['KeyA','KeyD','ArrowLeft','ArrowRight'];
   addEventListener('keydown',e=>{
     if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||$('dialog[open]'))return;
+    if(e.code==='KeyL'&&!e.repeat)$('#language').click();
     if(e.code==='KeyF'&&!e.repeat)$('#fullscreen').click();
     if(e.code==='KeyM'&&!e.repeat)$('#sound').click();
     if(e.code==='KeyB'&&!e.repeat)retroButton.click();
@@ -374,7 +391,7 @@
         keys.add(e.code);dirty=true;
       }
     }
-    if(e.code in strikes){e.preventDefault();if(!e.repeat)strike(strikes[e.code],e.code);}
+    if(e.code in strikes){e.preventDefault();if(!e.repeat)strike(strikes[e.code],e.code,e.timeStamp);}
     if(e.repeat)return;
     if(e.code==='KeyR')$('#reset').click();
     if(e.code==='KeyZ'&&view==='play')zoom();
@@ -387,7 +404,7 @@
     keys.delete(e.code);release(0,e.code);release(1,e.code);
   });
   document.addEventListener('visibilitychange',()=>{
-    previous=performance.now();allUp();Sound.mute(document.hidden||muted);RefereeSound.mute(document.hidden||muted);
+    previous=performance.now();allUp();panel.cancel();Sound.mute(document.hidden||muted);RefereeSound.mute(document.hidden||muted);
   });
   function keyboard(dt){
     for(let i=0;i<2;i++) {
@@ -430,7 +447,7 @@
     }
   }
   function refresh(dt) {
-    if(ump)$('#reset').disabled=!ump.pending;
+    if(ump&&$('#reset').disabled===ump.pending)$('#reset').disabled=!ump.pending;
     status();
     if(view==='lab'){
       Circuit.update(m,dt);
@@ -442,18 +459,59 @@
     }
     dirty=false;
   }
-  function frame(now) {
+  let unpainted=0;
+  function simulateTo(now) {
+    if(!Number.isFinite(now)||now<=previous)return;
+    if(now>performance.now()+1000)now=performance.now();
     const dt=Math.max(0,Math.min(.1,(now-previous)/1000));
     previous=now;
-    if(!document.hidden&&view!=='history'&&!$('dialog[open]')){
-      keyboard(dt);
-      const elapsed=paused?0:dt*rate;
-      if(!paused&&ump?.tick(dt))nextServe();
-      if(elapsed)advance(elapsed);
-      refresh(elapsed);
-    }
+    if(keys.size)keyboard(dt);
+    if(paused)return;
+    if(ump?.tick(dt))nextServe();
+    unpainted+=dt*rate;
+    advance(dt*rate);
+  }
+  function frame(now) {
+    if(!document.hidden&&view!=='history'&&!document.querySelector('dialog[open]')){
+      simulateTo(now);
+      refresh(unpainted);
+      unpainted=0;
+    }else previous=now;
     requestAnimationFrame(frame);
   }
+  const reader=$('#history iframe');
+  function synchronizeReader(){
+    if(reader.hasAttribute('src'))reader.contentWindow?.postMessage({tennisLanguage:Locale.code},'*');
+  }
+  addEventListener('message',e=>{
+    if(e.source===reader.contentWindow&&e.data==='tennis-reader-ready')synchronizeReader();
+  });
+  function refreshLabels(){
+    synchronizeReader();
+    if(loaded)Circuit.translate();
+    panel.translate();
+    updateModeLabels();
+    showScore();
+    $('#aiLevel span').textContent=t('KI')+' · '+$('#level').selectedOptions[0].textContent;
+    $('#pause span').textContent=t(paused?'Weiter':'Pause');
+    $('#tournament').title=t(ump?'Turnier beenden (T)':'Turnier mit Schiedsrichter (T)');
+    $('#reset span').textContent=t(ump?.pending?(ump.score.winner===null?'Weiter':'Revanche'):'Neuer Ball');
+    $('#reset').setAttribute('aria-label',$('#reset span').textContent);
+    $('#zoom span').textContent=t(zoomed?'Gerät anzeigen':'Röhre vergrößern');
+    for(const id of ['#zoom','#glassBtn'])$(id).setAttribute('aria-label',$('#zoom span').textContent);
+    $('#sound').title=t(muted?'Ton einschalten (M)':'Ton ausschalten (M)');
+    $('#fullscreen').title=t(document.fullscreenElement?'Vollbild verlassen (F)':'Vollbild (F)');
+    for(const id of ['#sound','#fullscreen'])$(id).setAttribute('aria-label',$(id).title);
+    setRetro(retroButton.getAttribute('aria-pressed')==='true');
+    if(ump)UmpirePanel.show(ump,mode==='solo');
+    status();
+  }
+  $('#language').onclick=()=>{
+    dialog('#languages');
+    $('#languageList [aria-pressed=true]').focus();
+  };
+  Locale.init(refreshLabels);
+  refreshLabels();
   // Start with a live demonstration. Either controller takes over immediately.
   if(!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     setMode('auto');m.setAngle(0,43);computer(true);advance(.67);

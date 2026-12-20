@@ -1,5 +1,6 @@
 (() => {
   "use strict";
+  const {t:word}=Reader;
   // The same calibration sequence and initial voltages as tests/physics.test.cjs.
   // Frame 747 was not sampled. The chart uses coordinates only, no source frames.
   function compareFrames() {
@@ -54,7 +55,7 @@
       get("residual").textContent = "ΔX " + signed(row.px - row.x) + "   ΔY " + signed(row.py - row.y);
       get("guides").setAttribute("d","M40 " + row.y + "H" + row.x + "V60");
       get("sequence-link").href = "https://www.youtube.com/watch?v=6PG2mdU_i8k&t=" + Math.floor(row.time) + "s";
-      slider.setAttribute("aria-valuetext", "Bild " + row.no + ", " + format(row.time,3) + " Sekunden");
+      slider.setAttribute("aria-valuetext", word("Bild")+" " + row.no + ", " + format(row.time,3) + " "+word("Sekunden"));
       get("spot").setAttribute("cx", row.x);
       get("spot").setAttribute("cy", row.y);
       get("model").setAttribute("cx", row.px);
@@ -63,7 +64,7 @@
       get("measuredY").textContent = row.y;
       get("modelX").textContent = format(row.px, 1);
       get("modelY").textContent = format(row.py, 1);
-      get("frame-label").textContent = "Bild " + row.no + " · " + format(row.time, 3) + " s";
+      get("frame-label").textContent = word("Bild")+" " + row.no + " · " + format(row.time, 3) + " s";
       get("frame-prev").disabled = i === 0;
       get("frame-next").disabled = i === records.length - 1;
     };
@@ -77,6 +78,7 @@
     };
     toggle.onchange();
     show(Number(slider.value));
+    addEventListener("editionchange",()=>show(Number(slider.value)));
   }
   compareFrames();
 
@@ -90,7 +92,7 @@
   function unload() {
     if (!active) return;
     active.frame.remove();
-    active.toggle.textContent = "YouTube-Player laden";
+    active.toggle.textContent = word("YouTube-Player laden");
     active.toggle.setAttribute("aria-expanded", "false");
     active = null;
   }
@@ -105,10 +107,16 @@
     if (!films.has(id)) continue;
     const toggle = document.createElement("button");
     toggle.type = "button";
-    toggle.textContent = "YouTube-Player laden";
+    toggle.textContent = word("YouTube-Player laden");
     toggle.setAttribute("aria-expanded", "false");
     const consent = document.createElement("small");
-    consent.textContent = "Beim Laden des Players wird eine Verbindung zu YouTube im erweiterten Datenschutzmodus hergestellt.";
+    const message = "Beim Laden des Players wird eine Verbindung zu YouTube im erweiterten Datenschutzmodus hergestellt.";
+    function updateText(){
+      consent.textContent=word(message);
+      toggle.textContent=word(active?.toggle===toggle?"Player schließen":"YouTube-Player laden");
+    }
+    addEventListener("editionchange", updateText);
+    updateText();
     area.prepend(toggle);
     area.append(consent);
     toggle.addEventListener("click", () => {
@@ -123,7 +131,7 @@
       frame.src = "https://www.youtube-nocookie.com/embed/" + id + "?playsinline=1";
       active = {frame, toggle};
       area.append(frame);
-      toggle.textContent = "Player schließen";
+      toggle.textContent = word("Player schließen");
       toggle.setAttribute("aria-expanded", "true");
       area.scrollIntoView({block: "nearest"});
     });

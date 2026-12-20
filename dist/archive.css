@@ -257,3 +257,35 @@ aside h3 { color: var(--gold); font-size: 1rem; font-weight: 550 }
   .timestamps time::before { display: none }
   .video { gap: 6px 15px }
 }
+
+/* Printed companion booklet on the same buff stock as the control cards. */
+@media screen {
+  :root{
+    color-scheme:light;--paper:#102f2e;--body:#2f2c23;--dim:#524a38;--line:#a9946a;
+    --mint:#10554e;--gold:#932e1e;
+    background:url("texture.svg"),linear-gradient(110deg,#e4cda1,#f7eaca 27%,#efdeb7 84%,#d1b987);
+    background-blend-mode:soft-light;scrollbar-color:#786143 #e1cc9e;
+  }
+  ::selection{background:#1b544a;color:#fff4d2}
+  .opening{border-top:6px double #763c25}
+  .opening h1,section h2{font-weight:bold;font-style:italic}
+  .opening h1 em,.ref::before,.ref::after,.comparison .measured::before{color:var(--gold)}
+  .dateline,.marker{font-weight:bold}
+  .analysis-link{border-block:3px double #796549}
+  section{border-top:4px double #988055}
+  article p,aside,.plan-index li p{color:var(--body)}
+  .sequence{--mint:#9ae9ae}
+  .sources li:target{background:#e2c896;box-shadow:none}
+  .frame-controls button,.video button{color:#fff3ce;background:url(texture.svg),#184940;background-blend-mode:soft-light;border:1px solid #12231d;box-shadow:0 2px #121611;border-radius:3px}
+  #samples .duration{color:#31604e}
+  .top,header{border-bottom:3px double #8b714d}
+}
+
+.edition{display:block;color:var(--mint);border:1px solid currentColor;padding:.55em .85em;margin-top:1.3em;font:bold 12px/1.35 var(--mono);white-space:normal;text-align:start}
+.edition[hidden]{display:none}
+.edition:hover{color:var(--gold)}
+h1,h2,h3,.contents a,.reader nav a,.top a,td,th{overflow-wrap:anywhere}
+:root:not(:lang(de)) .opening h1{font-size:clamp(54px,7vw,98px);color:var(--mint)}
+:root[dir=rtl] :is(article,aside,nav,p,figcaption){text-align:right}
+:root[dir=rtl] :is(svg,.sequence,.comparison table,#frame-range,.frame-controls){direction:ltr}
+:root[dir=rtl] :is(h1,h2,h3,.label){letter-spacing:normal}

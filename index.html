@@ -6,26 +6,34 @@
   <meta name="theme-color" content="#111414">
   <title>Tennis for Two · 1958</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="circuit.css">
-  <link rel="stylesheet" href="finish.css?v=4ef7e39a">
-  <link rel="stylesheet" href="referee.css">
-  <script defer src="physics.js"></script>
-  <script defer src="ai.js"></script>
-  <script defer src="sound.js?v=d8198e47"></script>
-  <script defer src="instrument.js"></script>
-  <script defer src="display.js"></script>
-  <script defer src="controls.js"></script>
-  <script defer src="circuit.js"></script>
-  <script defer src="scoring.js"></script>
-  <script defer src="referee.js"></script>
-  <script defer src="referee-audio.js"></script>
-  <script defer src="referee-panel.js"></script>
-  <script defer src="app.js?v=5522abed"></script>
+  <link rel="stylesheet" href="style.css?v=b241e1de5e">
+  <link rel="stylesheet" href="circuit.css?v=fd6c473cbb">
+  <link rel="stylesheet" href="finish.css?v=be26853683">
+  <link rel="stylesheet" href="referee.css?v=d9b8d00220">
+  <link rel="stylesheet" href="console.css?v=fa9722b125">
+  <script defer src="lab-text.js?v=2610b54d69"></script>
+  <script defer src="languages.js?v=bf9ea70bc0"></script>
+  <script defer src="physics.js?v=532b1e641b"></script>
+  <script defer src="ai.js?v=33a4fb1265"></script>
+  <script defer src="sound.js?v=c01a5b77f9"></script>
+  <script defer src="instrument.js?v=27b0cd0a5e"></script>
+  <script defer src="display.js?v=6daabd546d"></script>
+  <script defer src="controls.js?v=7b766f9782"></script>
+  <script defer src="circuit.js?v=b18fbb5969"></script>
+  <script defer src="scoring.js?v=09e56df750"></script>
+  <script defer src="referee.js?v=444d30a383"></script>
+  <script defer src="referee-audio.js?v=6d048ecbd1"></script>
+  <script defer src="referee-panel.js?v=910d7bf993"></script>
+  <script defer src="app.js?v=08c6ff23da"></script>
 </head>
 <body>
   <header class="mast">
-    <h1><svg class="logo" viewBox="0 0 48 36" aria-hidden="true"><path d="M1 18h6c5 0 5-15 10-15s7 30 13 30 6-15 11-15h6"/><path d="M5 18h38" opacity=".23" stroke-width="1" stroke-dasharray="2 3"/></svg>Tennis for Two <span>1958</span></h1>
+    <h1><svg class="logo" viewBox="0 0 64 58" aria-hidden="true">
+      <g transform="translate(32 29)" fill="none" stroke="currentColor" stroke-width="2.1">
+        <ellipse rx="31" ry="10" transform="rotate(-12)"/><ellipse rx="31" ry="10" transform="rotate(48)"/><ellipse rx="31" ry="10" transform="rotate(108)"/>
+        <circle r="5" fill="#ad3823" stroke="none"/><circle cx="23" cy="-11" r="3.3" fill="#ad3823" stroke="none"/>
+      </g>
+    </svg><b>Tennis for Two</b><span>1958</span></h1>
     <nav aria-label="Ansicht">
       <button data-tab="play" aria-current="page"><i data-icon="screen"></i>Simulation</button>
       <button data-tab="lab"><i data-icon="chip"></i>Schaltung</button>
@@ -37,6 +45,10 @@
         <span>Retro Sound</span>
       </button>
       <button class="icon" id="sound" aria-label="Ton ausschalten" title="Ton ausschalten (M)"><i data-icon="speaker"></i></button>
+      <button id="language" aria-haspopup="dialog" aria-controls="languages" aria-keyshortcuts="L">
+        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.3" ry="10"/><path d="M2 12h20M4 6.5Q12 10 20 6.5M4 17.5Q12 14 20 17.5"/></svg>
+        <span>EN</span>
+      </button>
       <button class="icon" id="helpBtn" aria-label="Spielanleitung" title="Spielanleitung (H)"><i data-icon="help"></i></button>
       <span class="divider"></span>
       <button class="icon" id="fullscreen" title="Vollbild (F)" aria-label="Vollbild"><i data-icon="expand"></i></button>
@@ -70,7 +82,7 @@
       </div>
       <div id="electronics"></div>
     </section>
-    <section class="view" id="history" hidden aria-label="Historisches Archiv"><iframe title="Tennis for Two im historischen Kontext" data-src="archive.html?v=c89567a7"></iframe></section>
+    <section class="view" id="history" hidden aria-label="Historisches Archiv"><iframe title="Tennis for Two im historischen Kontext" data-src="archive.html?v=d1406d3d9f"></iframe></section>
   </main>
   <footer class="toolbar">
     <div class="status"><span class="pilot"></span><span id="status">Bereit</span><output id="score" hidden></output></div>
@@ -89,34 +101,42 @@
   </footer>
   <div id="tip" hidden></div>
   <div id="refLive" role="status" aria-live="polite"></div>
+  <dialog id="languages" aria-labelledby="languageTitle">
+    <button class="close icon" aria-label="Schließen"><i data-icon="close"></i></button>
+    <small>TENNIS FOR TWO · 1958</small>
+    <h2 id="languageTitle">Sprache</h2>
+    <div id="languageList"></div>
+  </dialog>
   <dialog id="decision" aria-labelledby="officialTitle">
     <button class="close icon" aria-label="Schließen"><i data-icon="close"></i></button>
     <small>TURNIER · EINZEL</small>
     <h2 id="officialTitle">Schiedsrichter</h2>
     <div id="largeRuling"></div>
     <p id="setLog"></p>
-    <p>Der Aufschlag muss zwischen Netz und Aufschlaglinie landen. Warte mit dem ersten Rückschlag, bis der Ball aufgesprungen ist. Danach sind Volleys erlaubt. Wer den Ball zweimal aufspringen lässt, verliert den Punkt.</p>
-    <p>Nach dem ersten Aufschlagfehler folgt ein zweiter Versuch. Der goldene Punkt zeigt den Aufschläger. Zwei gewonnene Sätze entscheiden das Match. Bei 6 : 6 folgt ein Tiebreak bis mindestens sieben mit zwei Punkten Vorsprung.</p>
+    <p data-copy="rulesGuide">Der Aufschlag muss zwischen Netz und Aufschlaglinie landen. Warte mit dem ersten Rückschlag, bis der Ball aufgesprungen ist. Danach sind Volleys erlaubt. Wer den Ball zweimal aufspringen lässt, verliert den Punkt.</p>
+    <p data-copy="scoreGuide">Nach dem ersten Aufschlagfehler folgt ein zweiter Versuch. Der goldene Punkt zeigt den Aufschläger. Zwei gewonnene Sätze entscheiden das Match. Bei 6 : 6 folgt ein Tiebreak bis mindestens sieben mit zwei Punkten Vorsprung.</p>
     <button type="button" id="resumeMatch">Weiter</button>
   </dialog>
   <dialog id="help" aria-labelledby="helpTitle">
     <button class="close icon" aria-label="Schließen"><i data-icon="close"></i></button>
     <small>SPIELANLEITUNG</small>
     <h2 id="helpTitle">Ein Drehknopf, ein Taster</h2>
-    <p>Wählt am großen Drehknopf den Abschlagwinkel. Zieht nach oben oder rechts für einen höheren Ball. Der rote Taster schlägt auf. Während der Vorführung könnt ihr mit einem Schlag sofort ein eigenes Spiel beginnen.</p>
-    <p>Sobald der Ball das Netz überquert, darf die Gegenseite zurückschlagen. Ihr könnt direkt aus der Luft oder nach dem Aufprall spielen. Zu zweit zählt ihr die Punkte selbst.</p>
-    <p>Mit <b>Gegen KI</b> spielst du links. Die KI dreht den rechten Knopf und schlägt selbst. Unter Einstellungen kannst du die Spielstärke und das Tempo der Drehknöpfe ändern.</p>
+    <p data-copy="playGuide">Wählt am großen Drehknopf den Abschlagwinkel. Zieht nach oben oder rechts für einen höheren Ball. Der rote Taster schlägt auf. Während der Vorführung könnt ihr mit einem Schlag sofort ein eigenes Spiel beginnen.</p>
+    <p data-copy="LeftTap">Sobald der Ball das Netz überquert, darf die Gegenseite zurückschlagen. Ihr könnt direkt aus der Luft oder nach dem Aufprall spielen. Zu zweit zählt ihr die Punkte selbst.</p>
+    <p data-copy="Links und rechts tippen für ±1°">Für einzelne Gradschritte links oder rechts der Knopfmitte tippen. Links zielen und rechts schlagen geht gleichzeitig.</p>
+    <p data-copy="aiGuide">Mit <b>Gegen KI</b> spielst du links. Die KI dreht den rechten Knopf und schlägt selbst. Unter Einstellungen kannst du die Spielstärke und das Tempo der Drehknöpfe ändern.</p>
     <h3>Turnier mit Schiedsrichter · T</h3>
-    <p>Für zwei Personen oder gegen die KI. Beim Aufschlag muss der Ball im markierten Feld aufspringen, erst dann darfst du ihn zurückschlagen. Danach sind Volleys erlaubt. Nach dem Pfiff erklärt die Karte die Entscheidung. Der nächste Ball liegt automatisch bereit.</p>
-    <p>Tippe auf die Zähltafel für den Satzverlauf und die letzte Flugbahn. Das Pokalsymbol schaltet zurück zum freien Spiel und beendet das Match. Dieser Modus ist eine heutige Ergänzung.</p>
+    <p data-copy="rulesGuide">Für zwei Personen oder gegen die KI. Beim Aufschlag muss der Ball im markierten Feld aufspringen, erst dann darfst du ihn zurückschlagen. Danach sind Volleys erlaubt. Nach dem Pfiff erklärt die Karte die Entscheidung. Der nächste Ball liegt automatisch bereit.</p>
+    <p data-copy="scoreGuide">Tippe auf die Zähltafel für den Satzverlauf und die letzte Flugbahn. Das Pokalsymbol schaltet zurück zum freien Spiel und beendet das Match. Dieser Modus ist eine heutige Ergänzung.</p>
+    <p data-copy="variantGuide">Der Turniermodus ist eine moderne Ergänzung.</p>
     <table><thead><tr><th></th><th>Winkel</th><th>Schlag</th></tr></thead><tbody>
       <tr><th>Spieler 1</th><td><kbd>A</kbd><kbd>D</kbd></td><td><kbd>S</kbd></td></tr>
       <tr><th>Spieler 2</th><td><kbd>←</kbd><kbd>→</kbd></td><td><kbd>↓</kbd></td></tr>
     </tbody></table>
     <h3>Am Oszilloskop</h3>
-    <p>Mit <b>Retro Sound</b> oder <kbd>B</kbd> schaltest du Sinustöne hinzu. Links klingt der Schlag tiefer als rechts. Die Originalaufnahmen laufen mit 10 % Lautstärke mit. Ein zweiter Druck stellt den Originalton wieder her. <kbd>M</kbd> schaltet den Spielton stumm.</p>
-    <p>Tippt auf das Glas zum Vergrößern. Zieht am Regler, nutzt das Mausrad oder die Pfeiltasten. Ein Doppelklick stellt einen Regler zurück. Die Buchsen lassen sich umstecken. Im X-Y-Betrieb bleibt die interne Zeitbasis außer Betrieb.</p>
-    <p>Wenn die Spur verschwindet, stellt über <b>Einstellungen</b> den Abgleich wieder her. Unter <b>Schaltung</b> könnt ihr die Relais im Einzelschritt beobachten.</p>
+    <p data-copy="scopeGuide">Die Sinustöne sind standardmäßig aktiv. Mit <b>Retro Sound</b> oder <kbd>B</kbd> wechselst du zwischen beiden Tonarten. Links klingt der Schlag tiefer als rechts. Die Originalaufnahmen laufen mit 5 % Lautstärke mit. <kbd>M</kbd> schaltet den Spielton stumm.</p>
+    <p data-copy="RetroInfo">Tippt auf das Glas zum Vergrößern. Zieht am Regler, nutzt das Mausrad oder die Pfeiltasten. Ein Doppelklick stellt einen Regler zurück. Die Buchsen lassen sich umstecken. Im X-Y-Betrieb bleibt die interne Zeitbasis außer Betrieb.</p>
+    <p data-copy="wiringGuide">Wenn die Spur verschwindet, stellt über <b>Einstellungen</b> den Abgleich wieder her. Unter <b>Schaltung</b> könnt ihr die Relais im Einzelschritt beobachten.</p>
     <p class="shortcuts"><kbd>R</kbd> Neuer Ball <kbd>Z</kbd> Zoom <kbd>M</kbd> Ton <kbd>F</kbd> Vollbild</p>
   </dialog>
   <dialog id="prefs" aria-labelledby="prefsTitle">
@@ -139,16 +159,16 @@
     <label>Zeitmaßstab<select id="rate"><option value="1">Echtzeit</option><option value="0.5">Zeitlupe · 0,5×</option><option value="0.1">Zeitlupe · 0,1×</option></select></label>
     <details id="trim">
       <summary>Laborabgleich und Spielregeln</summary>
-      <p class="detail">Die Potis ändern die Vergleichsspannungen und die Ladung beider Handgeräte. 100 % entspricht dem Grundabgleich. Bei geringer Schlagkraft kann ein hohes Netz unerreichbar sein. Änderungen legen den Ball neu auf.</p>
+      <p data-copy="trimGuide" class="detail">Die Potis ändern die Vergleichsspannungen und die Ladung beider Handgeräte. 100 % entspricht dem Grundabgleich. Bei geringer Schlagkraft kann ein hohes Netz unerreichbar sein. Änderungen legen den Ball neu auf.</p>
       <label>Platzlänge <input id="length" type="range" min="80" max="110" value="100"><output for="length">100 %</output></label>
       <label>Netzhöhe <input id="netHeight" type="range" min="80" max="110" value="100"><output for="netHeight">100 %</output></label>
       <label>Schlagkraft <input id="power" type="range" min="80" max="100" value="100"><output for="power">100 %</output></label>
       <label>Spielende<select id="rules"><option value="auto">Feldrand · automatisch</option><option value="manual">2. Aufprall · manuell</option></select></label>
-      <p class="detail">Die manuelle Variante folgt der Gesamtanalyse. Nach dem zweiten Aufprall, Netzfehler oder Aus drückst du „Neuer Ball“ oder R. Die Vorführung läuft immer automatisch.</p>
+      <p data-copy="powerGuide" class="detail">Die manuelle Variante folgt der Gesamtanalyse. Nach dem zweiten Aufprall, Netzfehler oder Aus drückst du „Neuer Ball“ oder R. Die Vorführung läuft immer automatisch.</p>
       <button id="defaults">Grundabgleich wiederherstellen</button>
     </details>
     <button id="calibrate"><i data-icon="reset"></i>Oszilloskop neu abgleichen</button>
-    <p class="detail">Die Hauptansicht folgt dem Hameg HM 207 des T42-Nachbaus. Die DuMont-Ansicht zeigt den oberen Bedienteil des 304-A aus dem Archivfoto. Ein Gerätewechsel stellt den X-Y-Abgleich wieder her.</p>
+    <p data-copy="deviceGuide" class="detail">Die Hauptansicht folgt dem Hameg HM 207 des T42-Nachbaus. Die DuMont-Ansicht zeigt den oberen Bedienteil des 304-A aus dem Archivfoto. Ein Gerätewechsel stellt den X-Y-Abgleich wieder her.</p>
   </dialog>
   <div id="emulsion" aria-hidden="true"></div>
   <noscript>Bitte aktiviere JavaScript, um die Simulation zu starten.</noscript>

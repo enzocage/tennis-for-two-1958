@@ -22,10 +22,10 @@ window.Instrument = (() => {
     ${lg('body','91948f fdfcf4/0.017 c1c3bd/0.055 93989a/0.16 8b9090/0.8 6e7373/0.96 343639/0.992 212427',1,0)}
     ${lg('edge','ffffff f5f6ef/0.22 949891/0.5 404445/0.93 323637',.53,1)}
     ${lg('edge2','242827 757974/0.42 c8c9bc/0.9 fffef2',.54,1)}
-    ${lg('panel','f8f2de e7e1d0/0.36 d5d0c1/0.8 c9c5b7',.65,1)}
-    ${lg('pface','f8f1dc d4cfc0/0.26 ebe6d7/0.55 cbc6b6/0.87 b9b5a9',.94,.39)}
+    ${lg('panel','fff2cd f0dfbd/0.36 e9d4ad/0.8 ceb88f',.65,1)}
+    ${lg('pface','62938c 3c7875/0.24 2c6967/0.62 225652/0.9 1d433f',.94,.39)}
     ${lg('pedge','2d2e2c b0b2ad/.012 696c69/.034 888a84/.65 60625f/.97 989b93/.99 282a2b',1,0)}
-    ${lg('bezel','b3b5ae 868b89/0.48 545958/0.95 494c4b',.37,1)}
+    ${lg('bezel','66877e 315b53/0.48 163e39/0.95 243933',.37,1)}
     ${lg('bore','0f1010 1a1e1e/0.4 636863/0.78 8e918c',.4,1)}
     ${lg('metal','4c4a43 fefef2/0.12 bdbbb0/0.24 77766d/0.43 403f39/0.48 b6b5ac/0.58 fffff5/0.75 5d5c56/0.89 262823',.93,.48)}
     ${lg('brass','585447 fffddf/0.16 e5e2c4/0.32 958b6d/0.6 625f52/0.79 b8b7a5',.5,1)}
@@ -48,7 +48,7 @@ window.Instrument = (() => {
     <pattern id="brushed" width="49" height="19" patternUnits="userSpaceOnUse">${draw(17,i=>stroke('M0 '+i*1.12+'h49',.58,i%3?'#fff':'#212324',`opacity="${.013+(i*3%7)*.008}"`))}</pattern>
     <clipPath id="window"><circle cx="204" cy="228" r="127"/></clipPath>
     <clipPath id="screenGrid"><rect x="-110" y="-75" width="220" height="150" rx="20"/></clipPath>
-    <filter id="halo" x="-60%" y="-85%" width="220%" height="270%" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="3.1"/></filter>
+    <filter id="halo" x="-148" y="-148" width="296" height="296" filterUnits="userSpaceOnUse"><feGaussianBlur stdDeviation="3.1"/></filter>
     <filter id="blurBeam" x="-160" y="-160" width="320" height="320" filterUnits="userSpaceOnUse"><feGaussianBlur id="blurSize" stdDeviation="0"/></filter>
     <radialGradient id="luminous"><stop stop-color="var(--beam)" stop-opacity=".85"/><stop offset=".23" stop-color="var(--beam)" stop-opacity=".35"/><stop offset="1" stop-color="var(--beam)" stop-opacity="0"/></radialGradient>
     <g id="bolt">
@@ -117,7 +117,7 @@ window.Instrument = (() => {
         ${stroke(wing?'M0 -55V-33':big?'M0 -40V-13':'M0 -42V-31',big?4:4.7,'#151616','stroke-linecap="round"')}
         ${stroke(wing?'M0 -56V-34':big?'M0 -41V-14':'M0 -43V-32',big?3.5:4,'#fff6dc','stroke-linecap="round"')}
       </g>
-      ${circ(0,0,big?64:58,'transparent',`class="rotary interactive" data-id="${id}"`)}
+      ${id.startsWith("angle")?"":circ(0,0,big?64:58,'transparent',`class="rotary interactive" data-id="${id}"`)}
     </g>`;
   }
   function slide(id,x,y) {
@@ -281,7 +281,7 @@ window.Instrument = (() => {
     board.classList.toggle('du',du);
     board.classList.toggle('zoom',zoom);
     scope.setAttribute('viewBox',zoom?'59 83 290 290':du?'-24 29 456 384':'0 0 600 790');
-    scope.setAttribute('aria-label',du?'DuMont 304-A, oberes Bedienfeld':'Oszilloskop Hameg HM 207');
+    scope.setAttribute('aria-label',Locale.t(du?'DuMont 304-A, oberes Bedienfeld':'Oszilloskop Hameg HM 207'));
     for (const [id,[x,y]] of Object.entries(duKnobs)){
       const {group,original,needle,control}=knobs[id];
       group.setAttribute('transform',du?'translate('+x+' '+y+') scale(.47)':original);
@@ -306,9 +306,13 @@ window.Instrument = (() => {
       ${screw(21,21,side?88:12,.69)}${screw(339,21,-40,.69)}
       ${screw(21,186,side?-13:77,.69)}${screw(339,186,side?-22:37,.69)}
       <g id="player-title-${side}">${ink(180,32,'SPIELER '+(side+1),16,2.3,850)}</g>
-      ${stroke('M44 26H112M248 26H316',1,'#565852')}
+      ${rect(10,9,340,190,7,'none','stroke="#f4dcab" stroke-width="1.3" opacity=".8"')}
+      ${stroke('M40 23H105M40 28H93M255 23H320M267 28H320',1.8,'#efd59c')}
+      ${stroke('M182 52V185',1,'#eddbb5','opacity=".65"')}
+      ${stroke('M54 154Q35 123 46 94 M150 154Q169 123 158 94',1.3,'#f3d996')}
+      ${stroke('M46 162h14 M144 162h14 M151 155v14',3,'#f6e5bb')}
       <g transform="translate(102 115)">
-        ${draw(31,i=>{let a=i*8-120;return stroke('M'+xy(a,54)+'L'+xy(a,i%5?59:64),i%5?1.35:2.4)})}
+        ${draw(31,i=>{let a=i*8-120;return stroke('M'+xy(a,54)+'L'+xy(a,i%5?59:64),i%5?1.35:2.4,'#fff2d6')})}
         ${draw(3,i=>{let a=i*120-120,[x,y]=xy(a,75);return ink(x,y+5,['0','45','90'][i],12,.3)})}
       </g>
       ${rotary('angle'+side,102,115,49,true)}
@@ -321,9 +325,13 @@ window.Instrument = (() => {
           <ellipse cx="-11" cy="-25" rx="10" ry="3" transform="rotate(-22 -11 -25)" fill="#ffcdc0" opacity=".34"/>
           ${circ(0,-4,28,g('metalGrain'),'opacity=".12"')}
         </g>
-        ${circ(0,0,49,'transparent',`class="interactive hit" data-side="${side}" role="button" tabindex="0" aria-label="Spieler ${side+1} schlägt"`)}
+
       </g>
-      ${ink(102,189,'WINKEL',12.1,1.8,820)}${ink(262,189,'SCHLAG',12.1,1.8,820)}`;
+      ${rect(73,171,58,23,3,'#102721','stroke="#d4ba89" stroke-width="1.2"')}
+      <text class="degrees" x="102" y="189" font-size="19" font-weight="800" letter-spacing="1">37°</text>
+      <text class="hit-label" x="262" y="189" font-size="15" font-weight="800" letter-spacing="1.6">HIT</text>
+      <rect x="2" y="2" width="180" height="216" rx="8" fill="transparent" class="rotary interactive" data-id="angle${side}"/>
+      <rect x="182" y="2" width="176" height="216" rx="8" fill="transparent" class="interactive hit" data-side="${side}" role="button" tabindex="0"/>`;
   }
   function cables() {
     const svg=$('#cables'), area=$('#bench').getBoundingClientRect();

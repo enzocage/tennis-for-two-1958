@@ -81,3 +81,10 @@ footer.top { border-top: 1px solid var(--line); border-bottom: 0; margin-bottom:
   tr { break-inside: avoid }
   article h2, article h3 { break-after: avoid }
 }
+
+@media screen{
+  article p{color:var(--body)}
+  article th:first-child{background-color:#ead6ac}
+  article thead th,article thead th:first-child{background-color:#204d44;color:#fff0cd}
+  header h1{font-style:italic;font-weight:bold}
+}

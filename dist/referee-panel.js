@@ -1,7 +1,8 @@
 'use strict';
 window.UmpirePanel=(()=>{
   const $=s=>document.querySelector(s);
-  function replay(call){
+  const {t}=Locale;
+  function replay(call,info){
     const c=call||{attacker:0,net:.14,box:21/39,service:true,marks:[],
       path:Array.from({length:51},(_,i)=>({x:-.86+1.18*i/50,y:(1-i/50)*(.17+.85*i/50)}))};
     const X=x=>140+123*x, peak=Math.max(.36,...c.path.map(p=>p.y));
@@ -12,7 +13,7 @@ window.UmpirePanel=(()=>{
     const bx=X(c.attacker?-c.box:c.box);
     const markers=c.marks.map((p,i)=>`<circle cx="${X(p.x)}" cy="59" r="3.3" fill="#163a34"/>
         <text x="${X(p.x)}" y="74" text-anchor="middle">${i+1}</text>`).join('');
-    return `<svg class="replay" viewBox="0 0 280 78" role="img" aria-label="${call?'Letzte Flugbahn. '+call.why:'Beispiel eines gültigen Aufschlags mit grün markiertem Zielfeld.'}">
+    return `<svg class="replay" viewBox="0 0 280 78" role="img" aria-label="${info}">
       ${c.service?`<path fill="#96b28c" opacity=".58" d="M${left} 49h${123*c.box}v10H${left}Z"/>
       <path d="M${bx} 43V60" stroke="#326254" stroke-width="1.5" stroke-dasharray="3 2"/>`:''}
       <path d="M17 53v6h246v-6 M140 59V${Y(c.net)}" fill="none" stroke="#19302e" stroke-width="2.6"/>
@@ -26,21 +27,21 @@ window.UmpirePanel=(()=>{
   }
   function show(official,solo){
     const s=official.score,c=official.last;
-    const names=solo?['Du','KI']:['Spieler 1','Spieler 2'];
-    const label=s.winner!==null?'Sieg · '+names[s.winner]:s.attempt===2?'2. Aufschlag':s.call.replace(/ · ([12])$/,(_,n)=>' · '+names[n-1])||'1. Aufschlag';
-    const pts=s.labels;
+    const names=(solo?['Du','KI']:['Spieler 1','Spieler 2']).map(t);
+    const label=s.winner!==null?t('Sieg')+' · '+names[s.winner]:s.attempt===2?t('2. Aufschlag'):t(s.call).replace(/ · ([12])$/,(_,n)=>' · '+names[n-1])||t('1. Aufschlag');
+    const pts=s.labels.map(n=>n==='V'&&Locale.code!=='de'?'AD':n);
     const row=i=>`<span class="scoreRow"><span class="sideName ${s.server===i&&s.winner===null?'serving':''}">${names[i]}</span><b>${s.sets[i]}</b><b>${s.games[i]}</b><b>${pts[i]}</b></span>`;
-    const card=`<span class="scoreRow legend"><span>Einzel</span><span>Sätze</span><span>Spiele</span><span>${s.tiebreak?'Tie':'Pkt.'}</span></span>${row(0)}${row(1)}<span class="scoreCall">${label}</span>`;
-    const speech=c?c.cue==='fault'?'Zweiter Aufschlag':
-      ({point:'Punkt',game:'Spiel',set:'Satz',match:'Match'}[c.cue]+' · '+names[c.won]):'Schiedsrichter';
-    const info=c?c.why:'Erst aufspringen lassen, dann den Aufschlag zurückspielen.';
-    const rul=`<span class="news"><img src="umpire.svg" width="94" height="94" alt=""><span><em>${speech}</em><strong>${c?c.title:'Aufschlag frei'}</strong><span>${info}</span></span></span>${replay(c)}`;
+    const card=`<span class="scoreRow legend"><span>${t('Einzel')}</span><span>${t('Sätze')}</span><span>${t('Spiele')}</span><span>${s.tiebreak?'TB':Locale.code==='de'?'Pkt.':t('Punkte')}</span></span>${row(0)}${row(1)}<span class="scoreCall">${label}</span>`;
+    const speech=c?c.cue==='fault'?t('Zweiter Aufschlag'):
+      (t({point:'Punkt',game:'Spiel',set:'Satz',match:'Match'}[c.cue])+' · '+names[c.won]):t('Schiedsrichter');
+    const info=Locale.code!=='de'?t((c?.reason||'early')+'Reason'):c?c.why:'Erst aufspringen lassen, dann den Aufschlag zurückspielen.';
+    const rul=`<span class="news"><img src="umpire.svg" width="94" height="94" alt=""><span><em>${speech}</em><strong>${t(c?c.title:'Aufschlag frei')}</strong><span>${info}</span></span></span>${replay(c,info)}`;
     $('#tally').innerHTML=card;
     $('#ruling').innerHTML=$('#largeRuling').innerHTML=rul;
-    $('#pocketScore').innerHTML=`<span>${s.server===0?'● ':''}${names[0]} <b>${pts[0]}</b></span><span class="midCall">${label}<small>Sätze ${s.sets.join('–')} · Spiele ${s.games.join('–')}</small></span><span><b>${pts[1]}</b> ${names[1]}${s.server===1?' ●':''}</span>`;
-    $('#setLog').textContent=(s.history.length?'Sätze  '+s.history.map(g=>g.join(' : ')).join('  ·  ')+'  ·  ':'')+
-       (s.winner!==null?label:'Spiele  '+s.games.join(' : ')+'  ·  Punkte  '+pts.join(' : '));
-    $('#resumeMatch').textContent=s.winner!==null?'Revanche':'Weiter';
+    $('#pocketScore').innerHTML=`<span>${s.server===0?'● ':''}${names[0]} <b>${pts[0]}</b></span><span class="midCall">${label}<small>${t('Sätze')} ${s.sets.join('–')} · ${t('Spiele')} ${s.games.join('–')}</small></span><span><b>${pts[1]}</b> ${names[1]}${s.server===1?' ●':''}</span>`;
+    $('#setLog').textContent=(s.history.length?t('Sätze')+'  '+s.history.map(g=>g.join(' : ')).join('  ·  ')+'  ·  ':'')+
+       (s.winner!==null?label:t('Spiele')+'  '+s.games.join(' : ')+'  ·  '+t('Punkte')+'  '+pts.join(' : '));
+    $('#resumeMatch').textContent=t(s.winner!==null?'Revanche':'Weiter');
     $('#refLive').textContent=speech+'. '+info+' '+$('#setLog').textContent+'. '+label;
     $('#ruling').classList.toggle('announcing',official.pending);
   }

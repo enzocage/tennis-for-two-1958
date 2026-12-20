@@ -35,7 +35,7 @@ function audio(padded=false){
       return {...node(),gain};
     }
     createOscillator(){
-      const frequency={setValueAtTime(hz){this.value=hz;},exponentialRampToValueAtTime(){}};
+      const frequency={setValueAtTime(hz){this.value=hz;}};
       return {...node(),frequency,start(){notes.push([this.type,frequency.value]);},stop(){}};
     }
     createBufferSource(){
@@ -49,19 +49,19 @@ function audio(padded=false){
 }
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
 
-test('Retro Sound mischt 10 % Originalton mit Sinustönen und respektiert die Stummschaltung',async()=>{
+test('Retro Sound mischt 5 % Originalton mit Sinustönen und respektiert die Stummschaltung',async()=>{
   const {sound,gains,starts,notes}=audio();
   const [,recordings,tones]=gains;
   assert.deepEqual([recordings.value,tones.value],[1,0]);
   sound.setRetro(true);
-  assert.deepEqual([recordings.value,tones.value],[.1,1]);
+  assert.deepEqual([recordings.value,tones.value],[.05,1]);
   notes.length=0;
   sound.play('hit',0);sound.play('hit',1);
-  assert.ok(notes[0][1]<notes[2][1]);
+  assert.deepEqual(notes,[['sine',220],['sine',440]]);
   for(const cue of ['bounce','cross','net','out','reset'])sound.play(cue);
   await settle();
   assert.equal(starts.length,6);
-  assert.ok(notes.length>=10&&notes.every(n=>n[0]==='sine'));
+  assert.ok(notes.length===7&&notes.every(([type,hz])=>type==='sine'&&[220,440].includes(hz)));
   notes.length=0;
   sound.mute(true);sound.play('bounce');
   sound.mute(false);sound.setRetro(false);sound.play('hit',0);

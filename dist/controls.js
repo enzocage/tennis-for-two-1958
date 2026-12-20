@@ -19,7 +19,7 @@ window.Panel = function Panel(machine,takeOver,clear) {
   const names={dc:'X-Eingang · DC',ac:'X-Eingang · AC',yJack:'Y-Eingang',ground:'Masse · GND',extSync:'Externe Synchronisation'};
   const values={}, p=this.settings={persistence:true};
   let timer=0;
-  const textNum=v=>v.toLocaleString('de-DE',{maximumFractionDigits:2});
+  const textNum=v=>v.toLocaleString(Locale.code,{maximumFractionDigits:2});
   function description(id) {
     if(names[id]) {
       const connected=id==='dc'||id==='ac'? p.xJack===id : p[id];
@@ -36,15 +36,19 @@ window.Panel = function Panel(machine,takeOver,clear) {
     if(id==='xp'||id==='yp')status=textNum(v*1.25/37)+' cm';
     if(id==='xgain')status=textNum((100+v)/100)+'×';
     if(!freq && ['sync','polarity','vernier'].includes(id)) hint='Nur bei interner Zeitbasis wirksam';
-    if(freq && ['range','vernier'].includes(id))hint='Zeitbasis bei '+(freq<1000?textNum(freq)+' Hz':textNum(freq/1000)+' kHz');
+    if(freq && ['range','vernier'].includes(id))hint=Locale.t('Zeitbasis bei')+' '+(freq<1000?textNum(freq)+' Hz':textNum(freq/1000)+' kHz');
     if(id==='range' && !freq)hint='X und Y folgen dem Analogrechner';
-    return [label,status,hint];
+    if(id==='polarity'&&v!==2)status=(v===0?'+ ':'− ')+Locale.t('intern');
+    return [label,Locale.t(status),hint];
   }
   function hide() { clearTimeout(timer);tip.hidden=true; }
   this.hide=hide;
   this.show=(el,label,value,hint='',ms=2200)=>{
     hide();
-    tip.innerHTML=label+' &nbsp; <b>'+value+'</b>'+(hint?'<br>'+hint:'');
+    const strong=document.createElement('b');
+    strong.textContent=Locale.t(value);
+    tip.replaceChildren(Locale.t(label)+'  ',strong);
+    if(hint)tip.append(document.createElement('br'),Locale.t(hint));
     tip.hidden=false;
     const r=el.getBoundingClientRect();
     let top=r.top-tip.offsetHeight-13;
@@ -62,8 +66,13 @@ window.Panel = function Panel(machine,takeOver,clear) {
     const el=elements[id], index=$('#needle-'+id);
     index.setAttribute('transform',el.classList.contains('slider')?'translate(0 '+(val-1)*17+')':
       (id==='xgain'?'translate(421 449) ':'')+'rotate('+th+')');
+    if(id.startsWith('angle')){
+      const readout=el.ownerSVGElement.querySelector('.degrees');
+      readout.textContent=val+'°';
+      el.ownerSVGElement.parentElement.dataset.angle=readout.textContent;
+    }
     el.setAttribute('aria-valuenow',val);
-    el.setAttribute('aria-valuetext',description(id)[1]);
+    el.setAttribute('aria-valuetext',id.startsWith('angle')?val+'°':description(id)[1]);
     if(id==='intensity') {
       $('#powerLamp').style.display=val?'':'none';
       Sound.room(val>0);
@@ -117,6 +126,9 @@ window.Panel = function Panel(machine,takeOver,clear) {
     }
     this.refreshAngles();patch();clear();
   };
+  const cancelGestures=new Map();
+  this.cancel=()=>cancelGestures.forEach(cancel=>cancel());
+  this.cancelAI=()=>cancelGestures.get('angle1')?.();
   for(const el of controls) {
     const id=el.dataset.id, conf=limits[id];
     el.setAttribute('tabindex',0);
@@ -133,15 +145,52 @@ window.Panel = function Panel(machine,takeOver,clear) {
     }
     const [,base,min,max,stops]=conf, slide=el.classList.contains('slider');
     el.setAttribute('role','slider');el.setAttribute('aria-valuemin',min);el.setAttribute('aria-valuemax',max);
+    const paddle=id.startsWith('angle');
     let drag;
+    function finishDrag(e){
+      if(!drag||drag.pid!==e.pointerId)return;
+      drag=null;
+      if(paddle)el.ownerSVGElement.classList.remove('adjusting');
+    }
+    cancelGestures.set(id,()=>{
+      if(!drag)return;
+      const pointerId=drag.pid;
+      finishDrag({pointerId});
+      if(el.hasPointerCapture(pointerId))el.releasePointerCapture(pointerId);
+    });
+    function turn(e){
+      const dx=e.clientX-drag.x,dy=drag.y-e.clientY;
+      if(!drag.axis){
+        if(Math.max(Math.abs(dx),Math.abs(dy))<4)return;
+        drag.axis=Math.abs(dx)>Math.abs(dy)?'x':'y';
+      }
+      // Lock the dominant axis so a thumb can drift without undoing a turn.
+      // Accumulate fractional degrees and discard overtravel at either stop.
+      const distance=drag.axis==='x'?dx:dy;
+      const delta=distance-drag.last;
+      drag.last=distance;
+      const travel=e.shiftKey?520:drag.travel;
+      drag.v=Math.min(max,Math.max(min,drag.v+delta*(max-min)/travel));
+      drag.moved=true;
+      set(id,drag.v);
+    }
     el.addEventListener('pointerdown',e=>{
-      if(drag||e.button!==0)return;
+      if(drag||e.button!==0||el.ownerSVGElement.getAttribute('aria-disabled')==='true')return;
       e.preventDefault(); el.setPointerCapture(e.pointerId);
-      drag={x:e.clientX,y:e.clientY,v:values[id],pid:e.pointerId,moved:false};
-      info(el);
+      drag={x:e.clientX,y:e.clientY,v:values[id],pid:e.pointerId,moved:false,last:0};
+      if(paddle){
+        hide();
+        drag.travel=e.pointerType==='mouse'?140:Math.min(186,Math.max(108,el.getBoundingClientRect().width*1.35));
+        el.ownerSVGElement.classList.add('adjusting');
+      }else info(el);
     });
     el.addEventListener('pointermove',e=>{
       if(!drag||drag.pid!==e.pointerId)return;
+      if(paddle){
+        // Use the last real sample, never predicted positions or a timer.
+        const samples=e.getCoalescedEvents?.();
+        return turn(samples?.length?samples[samples.length-1]:e);
+      }
       const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
       if(Math.hypot(dx,dy)<3&&!drag.moved)return;
       drag.moved=true;
@@ -150,6 +199,16 @@ window.Panel = function Panel(machine,takeOver,clear) {
     });
     el.addEventListener('pointerup',e=>{
       if(!drag||e.pointerId!==drag.pid)return;
+      if(paddle){
+        turn(e);
+        if(!drag.moved){
+          const box=el.getBoundingClientRect();
+          const fraction=(e.clientX-box.left)/box.width;
+          if(Math.abs(fraction-.55)>.065)set(id,values[id]+(fraction<.55?-1:1));
+        }
+        finishDrag(e);
+        return;
+      }
       if(!drag.moved){
         const r=el.getBoundingClientRect(),rx=e.clientX-r.left-r.width/2,ry=e.clientY-r.top-r.height/2;
         if(slide) {
@@ -167,8 +226,9 @@ window.Panel = function Panel(machine,takeOver,clear) {
       }
       drag=null; info(el);
     });
-    el.addEventListener('lostpointercapture',()=>drag=null);
-    el.addEventListener('dblclick',e=>{e.preventDefault();set(id,base);info(el);});
+    el.addEventListener('lostpointercapture',finishDrag);
+    el.addEventListener('pointercancel',finishDrag);
+    el.addEventListener('dblclick',e=>{e.preventDefault();if(!paddle||e.pointerType==='mouse'){set(id,base);info(el);}});
     el.addEventListener('wheel',e=>{
       e.preventDefault();set(id,values[id]-Math.sign(e.deltaY)*(stops||e.shiftKey?1:3));info(el);
     },{passive:false});
@@ -182,5 +242,13 @@ window.Panel = function Panel(machine,takeOver,clear) {
       e.preventDefault();e.stopPropagation();info(el);
     });
   }
+  this.translate=()=>{
+    for(const el of controls){
+      const id=el.dataset.id;
+      el.setAttribute('aria-label',Locale.t(limits[id]?.[0]||names[id]));
+      if(limits[id])el.setAttribute('aria-valuetext',description(id)[1]);
+    }
+    $('#scope').setAttribute('aria-label',Locale.t(p.duMont?'DuMont 304-A, oberes Bedienfeld':'Oszilloskop Hameg HM 207'));
+  };
   this.calibrate();
 };

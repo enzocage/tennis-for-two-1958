@@ -1,10 +1,10 @@
 # Tonprotokoll
 
-## Optionaler Retro Sound
+## Retro Sound als Voreinstellung
 
-Der Schalter mit der Sinuswelle oder die Taste **B** aktiviert zusätzliche elektronische Spieltöne. Der linke Schlag basiert auf 523,25 Hz, der rechte auf 784 Hz. Ein kurzer Oberton betont den Anschlag. Boden, Netz, Seitenwechsel und Spielende haben eigene Tonfolgen. Diese moderne Ergänzung ist beim ersten Start aus.
+Beim ersten Start ist der Retro-Sound aktiv. Links erklingt ein reiner Sinus mit 220 Hz, rechts mit 440 Hz. Alle elektronischen Spielsignale verwenden nur diese zwei festen Frequenzen. Jeder Ton endet nach ganzen Perioden am Nulldurchgang. Die Taste **B** oder der Schalter mit der Sinuswelle wechselt zum reinen Originalton und zurück.
 
-Im Retro-Modus laufen alle Geräteaufnahmen einschließlich des Raumtons mit 10 % ihrer normalen Amplitude (−20 dB). Der Schiedsrichter und die Hörproben im Archiv behalten ihren eigenen Pegel. Der Browser speichert die Auswahl lokal.
+Im Retro-Modus laufen alle Geräteaufnahmen einschließlich des Raumtons mit 5 % ihrer normalen Amplitude (rund −26 dB). Der Schiedsrichter und die Hörproben im Archiv behalten ihren eigenen Pegel. Der Browser speichert die Auswahl lokal.
 
 ## Aufnahmen
 

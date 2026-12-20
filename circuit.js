@@ -115,7 +115,7 @@
       ${rect(7,180,148,37,mat('hairline'),3)}
       ${screw(17,198,a,.55)}${screw(145,198,a+38,.55)}
       ${t(70,196,'RY '+i,15,'#191a16','font-weight="bold" letter-spacing="1.6"')}
-      ${t(81,212,names['R'+i][0].toUpperCase(),12.4,'#24221a','font-weight="bold"')}
+      ${t(81,212,names['R'+i][0],12.4,'#24221a','font-weight="bold"')}
       ${circle(109,190,7.7,'#29271f','#777159')}${circle(109,190,5.7,'#59301d','#100e0b')}${circle(107,188,1.5,'#fcdda95e')}
       <g class="ttc-hot">${circle(109,190,27,mat('glow'))}${circle(109,190,5.9,mat('bulb'))}</g>
       ${rect(-3,-3,168,228,'transparent',8,'class="ttc-contour"')}
@@ -447,6 +447,7 @@
     const flags=Array(8).fill(null), series=all('.ttc-physical');
     const noteCode=one('.ttc-note .ttc-caption span'),noteValue=one('.ttc-note .ttc-caption span:last-child');
     panZoom(one('.ttc-drawing'),root);
+    const word=Locale.t;
     function setMode(planView) {
       isPlan=planView;
       one('.ttc-stack').hidden=isPlan;
@@ -457,6 +458,12 @@
       one('.ttc-fine').innerHTML=isPlan?
         'Vektorzeichnung nach dem Brookhaven-Plan „Tennis Programming“. Zum Vergrößern Mausrad oder zwei Finger verwenden. Ein Punkt kennzeichnet verbundene Leitungen. Die gekoppelten Schalter rechts stehen für den <a href="https://www.bnl.gov/about/history/firstvideo.php" target="_blank" rel="noopener">36-Hz-Bildwechsel</a> mit drei gleich langen Modellphasen. * Im Original steht Ry 3C. <a href="https://www.bnl.gov/about/docs/higinbotham_deposition.pdf" target="_blank" rel="noopener">Higinbotham korrigierte die Bezeichnung 1976 zu Ry 4C</a>. Die Relaisliste folgt der alten Zeichnung.':
         'Funktionsmodell nach dem Schaltplan von 1958. Die Gehäuse orientieren sich an den Relais der Nachbauten bei 00:38 in „The Original Video Game“ und 02:12 in „T42 – Tennis for Two 2011“. Die Anordnung ist rekonstruiert. Die Lampen zeigen kurze Impulse zur besseren Sichtbarkeit 160 ms lang. Die Kurven und Kontaktstellungen folgen der Modellzeit.';
+      const note=one('.ttc-fine');
+      const walker=document.createTreeWalker(note,NodeFilter.SHOW_TEXT);
+      while(walker.nextNode()){
+        const n=walker.currentNode;
+        n.data=n.data.replace(n.data.trim(),word(n.data.trim()));
+      }
     }
     function select(key){
       selected=key;
@@ -465,11 +472,11 @@
       byId.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.probe===key)));
       wires.forEach(w=>w.classList.toggle('ttc-highlight',w.dataset.wire===key));
       contacts.forEach(g=>g.classList.toggle('ttc-highlight','R'+g.dataset.contact===key));
-      one('.ttc-note h3').textContent=names[key][1];
-      one('.ttc-note p').textContent=names[key][2];
-      noteCode.textContent=(isRelay?'Relaisgruppe ':'Verstärker ')+prompt(key);
-      display.textContent=prompt(key)+' · '+names[key][0];
-      one('.ttc-chart .ttc-caption span').textContent=prompt(key)+(isRelay?' · Kontaktstellung':' · Ausgangsspannung');
+      one('.ttc-note h3').textContent=word(names[key][1]);
+      one('.ttc-note p').textContent=word(names[key][2]);
+      noteCode.textContent=word(isRelay?'Relaisgruppe':'Verstärker')+' '+prompt(key);
+      display.textContent=prompt(key)+' · '+word(names[key][0]);
+      one('.ttc-chart .ttc-caption span').textContent=prompt(key)+' · '+word(isRelay?'Kontaktstellung':'Ausgangsspannung');
       one('.ttc-ticks').innerHTML=(isRelay?[[26,'II'],[112,'I']]:[[14,'+100'],[73,'0'],[132,'−100']]).map(([y,v])=>t(18,y,v,12,'#a8b2a1')).join('');
       lastRendered=-1;
       lastRead=-1;
@@ -550,11 +557,15 @@
       // A manual reset or stroke can change voltages at a frozen simulation time.
       if(now!==lastRead||meters.some((meter,i)=>meter.textContent!==fmt(m.amps[i+1])+' V')){
         meters.forEach((meter,i)=>cacheText(meter,fmt(m.amps[i+1])+' V'));
-        const value=rel?relayStatus[idx][+m.relays[idx]]:fmt(m.amps[idx])+' V';
+        const value=rel?word(relayStatus[idx][+m.relays[idx]]):fmt(m.amps[idx])+' V';
         cacheText(led,value);cacheText(noteValue,value);lastRead=now;
         lastRendered=-1;
       }
       if(now!==lastRendered){graph(m);lastRendered=now;}
+    };
+    window.Circuit.translate=()=>{
+      setMode(isPlan);
+      select(selected);
     };
     setMode(false);
     select('A2');

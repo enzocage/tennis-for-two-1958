@@ -10,7 +10,7 @@
   const WebAudio = window.AudioContext || window.webkitAudioContext;
   const Offline = window.OfflineAudioContext || window.webkitOfflineAudioContext;
   const level = 0.62;
-  const retroMix = 0.10;
+  const retroMix = 0.05;
   let recordings, tones, retroOn = false;
   let context, master, decoder, muted = false, roomOn = false, ambience, roomBuffer;
   let lastPress, lastRelease, lastStep = -Infinity;
@@ -135,55 +135,29 @@
     });
   }
 
-  // Original arcade score. Give each sine a short attack, a pitch glide and
-  // an exponential ring-out so that contacts sound clean even on headphones.
-  function note(at, from, to, seconds, peak, pan = 0) {
-    const oscillator = context.createOscillator(), envelope = context.createGain();
+  // Start and stop at zero crossings after an integer number of cycles.
+  // Two fixed pitches, no frequency sweeps, harmonics or moving gain.
+  function note(at, high, cycles) {
+    const oscillator = context.createOscillator(), level = context.createGain();
+    const hz = high ? 440 : 220;
     oscillator.type = 'sine';
-    oscillator.frequency.setValueAtTime(from, at);
-    oscillator.frequency.exponentialRampToValueAtTime(to, at + seconds * .62);
-    envelope.gain.setValueAtTime(0, at);
-    envelope.gain.linearRampToValueAtTime(peak, at + .003);
-    envelope.gain.exponentialRampToValueAtTime(.0001, at + seconds);
-    oscillator.connect(envelope);
-    if (pan && context.createStereoPanner) {
-      const position = context.createStereoPanner();
-      position.pan.value = pan;
-      envelope.connect(position).connect(tones);
-    } else envelope.connect(tones);
+    oscillator.frequency.setValueAtTime(hz, at);
+    level.gain.value = .19;
+    oscillator.connect(level).connect(tones);
     oscillator.start(at);
-    oscillator.stop(at + seconds + .003);
+    oscillator.stop(at + cycles / hz);
   }
 
   function retroCue(name, side, t) {
-    const pan = side === 0 ? -.32 : side === 1 ? .32 : 0;
     switch (name) {
-      case 'hit': {
-        // A fifth separates the two handsets. A brief octave adds attack.
-        const pitch = side === 1 ? 784 : 523.25;
-        note(t, pitch * 1.06, pitch, .165, .32, pan);
-        note(t, 2 * pitch, 2 * pitch, .052, .085, pan);
-        break;
-      }
-      case 'bounce':
-        note(t, 392, 174.61, .15, .34, pan);
-        break;
-      case 'cross':
-        note(t, 1046.5, 1174.66, .095, .105, pan / 2);
-        break;
+      case 'hit': return note(t, side === 1, side === 1 ? 44 : 22);
+      case 'bounce': return note(t, false, 12);
+      case 'cross': return note(t, true, 12);
       case 'net':
-        note(t, 466.16, 329.63, .115, .26);
-        note(t + .085, 311.13, 146.83, .21, .29);
-        break;
       case 'out':
-      case 'dead':
-        note(t, 293.66, 196, .2, .21);
-        break;
+      case 'dead': return note(t, false, 32);
       case 'reset':
-      case 'shift':
-        note(t, 392, 392, .09, .16);
-        note(t + .058, 523.25, 523.25, .14, .2, pan);
-        break;
+      case 'shift': return note(t, true, 24);
     }
   }
 
@@ -193,11 +167,9 @@
     if (!context) return;
     const t = context.currentTime;
     recordings.gain.setTargetAtTime(retroOn ? retroMix : 1, t, .006);
-    tones.gain.setTargetAtTime(retroOn ? 1 : 0, t, .006);
-    if (retroOn && !muted) {
-      [523.25, 784, 1046.5].forEach((hz,i) =>
-        note(t + .012 + i * .064, hz, hz, .14, .19, (i - 1) * .22));
-    }
+    // The tone bus is idle between hits, so it may not process automation.
+    tones.gain.value = retroOn ? 1 : 0;
+    if (retroOn && !muted) note(t, true, 24);
   }
 
   function play(name, side) {

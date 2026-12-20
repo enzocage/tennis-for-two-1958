@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="740" height="420" viewBox="0 0 740 420">
+<svg xmlns="http://www.w3.org/2000/svg" width="740" height="420" viewBox="0 0 740 420" preserveAspectRatio="none">
   <filter id="fibres" x="0%" y="0%" width="100%" height="100%">
     <feTurbulence type="fractalNoise" baseFrequency=".0037 .14" numOctaves="4" seed="41" result="fib" stitchTiles="stitch"/>
     <feTurbulence type="fractalNoise" baseFrequency=".003 .013" numOctaves="2" seed="12" result="fibBend" stitchTiles="stitch"/>

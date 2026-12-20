@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / 'dist'
 ZIP = ROOT / 'tennis-for-two-ftp.zip'
 APP = """
-index.html style.css finish.css app.js physics.js ai.js instrument.js
+index.html style.css finish.css console.css languages.js lab-text.js reader.js app.js physics.js ai.js instrument.js
 display.js controls.js icon.svg bench.svg texture.svg sound.js
 circuit.js circuit.css archive.html archive.js archive.css analyse.html analyse.css
 scoring.js referee.js referee-panel.js referee-audio.js referee.css umpire.svg
@@ -17,7 +17,7 @@ QUELLEN.md TON.md
 
 
 def build():
-    files = sorted(APP)
+    files = sorted(APP + [f"book-{code}.js" for code in "de en zh es fr pt it ru ja ko ar hi tr id nl".split()])
     if DIST.resolve() != DIST or ZIP.resolve() != ZIP:
         raise ValueError("Check output paths for links")
     extra = {p.relative_to(DIST).as_posix() for p in DIST.rglob('*') if p.is_file()} - set(files)

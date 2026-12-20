@@ -6,6 +6,8 @@ window.CRT = class CRT {
     this.history=[];
     this.phase=0;
     this.lastReady='';
+    this.beamSettings=null;
+    this.courtPath=this.netPath=null;
     this.segments=[];
     for(let i=0;i<30;i++) {
       const p=document.createElementNS('http://www.w3.org/2000/svg','path');
@@ -50,14 +52,17 @@ window.CRT = class CRT {
     n.court.style.opacity=n.hot.style.opacity=levels[0];
     n.netLine.style.opacity=n.netHot.style.opacity=levels[1];
     n.light.style.opacity=n.spot.style.opacity=levels[2];
-    n.trace.style.opacity=Math.min(1,bright*1.1);
-    n.bloom.style.opacity=Math.min(1,bright*.94);
-    const blur=5*Math.pow(Math.abs(p.focus-55)/55,1.4);
-    n.blurSize.setAttribute('stdDeviation',blur.toFixed(2));
-    n.core.setAttribute('filter',blur>.08?'url(#blurBeam)':'none');
-    const width=1.55+bright*.78;
-    n.geometry.setAttribute('stroke-width',width);
-    for(const node of [n.hot,n.netHot]) node.setAttribute('stroke-width',width*.42);
+    if(!this.beamSettings||p.focus!==this.beamSettings.focus||p.intensity!==this.beamSettings.intensity){
+      this.beamSettings={focus:p.focus,intensity:p.intensity};
+      n.trace.style.opacity=Math.min(1,bright*1.1);
+      n.bloom.style.opacity=Math.min(1,bright*.94);
+      const blur=5*Math.pow(Math.abs(p.focus-55)/55,1.4);
+      n.blurSize.setAttribute('stdDeviation',blur.toFixed(2));
+      n.core.setAttribute('filter',blur>.08?'url(#blurBeam)':'none');
+      const width=1.55+bright*.78;
+      n.geometry.setAttribute('stroke-width',width);
+      for(const node of [n.hot,n.netHot]) node.setAttribute('stroke-width',width*.42);
+    }
     // 6 cm horizontal span. The BNL normalised outputs feed calibrated attenuators.
     const scale=p.duMont?91:111;
     const sx=(p.xJack==='off'?0:1)*scale*(2/3+p.xgain/150);
@@ -103,10 +108,16 @@ window.CRT = class CRT {
         }
       }
     }
-    n.court.setAttribute('d',line);
-    n.hot.setAttribute('d',line);
-    n.netLine.setAttribute('d',net);
-    n.netHot.setAttribute('d',net);
+    if(this.courtPath!==line){
+      n.court.setAttribute('d',line);
+      n.hot.setAttribute('d',line);
+      this.courtPath=line;
+    }
+    if(this.netPath!==net){
+      n.netLine.setAttribute('d',net);
+      n.netHot.setAttribute('d',net);
+      this.netPath=net;
+    }
     n.light.style.display=n.spot.style.display=n.tail.style.display=ext?'':'none';
     if(!ext)return;
     const px=x(m.x+offsetX),py=y(m.y+offsetY);
@@ -118,7 +129,12 @@ window.CRT = class CRT {
     let end=path(px,py);
     for(let i=0;i<this.segments.length;i++){
       const seg=this.segments[i],s=history[history.length-i-1];
-      if (!s || m.time-s.time>.55) {seg.setAttribute('d','');continue;}
+      if (!s || m.time-s.time>.55 || (p.persistence==='short'&&m.time-s.time>.165) || m.state==='ready') {
+        for(let j=i;j<(this.used||0);j++)this.segments[j].removeAttribute('d');
+        this.used=i;
+        break;
+      }
+      if(i===this.segments.length-1)this.used=this.segments.length;
       const t=m.time-s.time, start=path(x(s.x+offsetX),y(s.y+offsetY));
       const glow=.93*10**(-t/(.024*2.2));
       const film=p.persistence==='long'? .77*Math.pow(1-t/.55,1.75):0;

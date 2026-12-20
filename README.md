@@ -2,6 +2,12 @@
 
 Eine spielbare Rekonstruktion des Brookhavener Tennisspiels für den Browser. Das Spielfeld besteht aus einem horizontalen Strich, dem Netz und einem Leuchtpunkt. Die Bewegung entsteht in einem Modell des analogen Rechners. Die grafische Hauptansicht folgt der Bildvorlage des späteren T42-Nachbaus mit Hameg HM 207.
 
+## Sprache und Bedienung
+
+Die Oberfläche startet auf Englisch. Über das Globussymbol oder **L** stehen 15 Sprachen zur Verfügung. Die Auswahl wird lokal gespeichert. Das Spiel pausiert während der Auswahl und läuft danach mit demselben Spielstand weiter. Auch Archiv, Gesamtanalyse, Bedienhilfen und Schaltungstexte sind lokal in allen 15 Sprachen verfügbar. Für die längeren Fachtexte und zahlreiche Beschriftungen wurden maschinelle Übersetzungen mit Argos-Translate-Modellen und CTranslate2 erstellt. Fachbegriffe und Zahlen bitte bei Bedarf mit der deutschen Fassung vergleichen. Über die Sprachmarkierung im Archiv lässt sie sich direkt aufrufen. Eigennamen, technische Kürzel und die aufgedruckten Originallegenden des Oszilloskops bleiben erhalten.
+
+Auf dem Touchscreen auf der linken Hälfte des Handgeräts nach oben oder rechts ziehen, um den Winkel zu erhöhen. Kurzes Antippen links oder rechts vom Knopf korrigiert um ein Grad. Die rechte Hälfte löst den Schlag beim Berühren aus. Drehen und Schlagen funktionieren gleichzeitig.
+
 ## Start
 
 Das [Projekt als ZIP herunterladen](https://github.com/enzocage/tennis-for-two-1958/archive/refs/heads/main.zip), vollständig entpacken und **index.html** in einem aktuellen Browser öffnen. Die Anwendung läuft offline ohne Installation oder Build-Schritt. Erst eine Eingabe erlaubt dem Browser, die Tonspur abzuspielen.
@@ -22,7 +28,7 @@ Den Drehknopf mit Maus oder Finger nach rechts oder oben ziehen, um den nächste
 
 - **F** schaltet Vollbild ein und aus. **Z** oder ein Klick auf das Glas vergrößert die Röhre.
 - **R** legt einen neuen Ball bereit. **Aufschlag wechseln** tauscht die Seite.
-- **Retro Sound** oder **B** mischt Sinustöne mit 10 % Originalton. Die Taste mit der Sinuswelle leuchtet bei aktivem Modus bernsteinfarben. Die Auswahl wird lokal gespeichert.
+- **Retro Sound** ist voreingestellt und mischt Sinustöne mit 5 % Originalton. **B** wechselt zum reinen Originalton und zurück. Die Taste mit der Sinuswelle leuchtet bei aktivem Modus rotorange. Die Auswahl wird lokal gespeichert.
 - **M** schaltet den Spielton um. **H** öffnet die Hilfe.
 - **Einstellungen** bietet Spiel zu zweit, einen Computergegner und eine Vorführung. Dort finden sich auch die Geräteansicht, Schwerkraft, Leuchtfarbe, Nachleuchten, Zeitlupe und der X-Y-Abgleich.
 - **Schaltung** zeigt sieben Relaisgruppen, zehn Verstärkerausgänge und deren Verlauf. Eine Spule oder einen Messpunkt wählen, pausieren und die Schaltung in 10-ms-Schritten untersuchen. Die Zeichnung lässt sich verschieben und vergrößern.
