@@ -1,0 +1,14 @@
+# Lokale Quellen, temporäre Tests und Exporte
+/.qa/
+/*.mp4
+/*.jpeg
+/*.jpg
+/*.png
+/*.webp
+/*.url
+/T42*MEGA*.html
+/T42*MEGA*_files/
+/*.zip
+__pycache__/
+Thumbs.db
+.DS_Store
