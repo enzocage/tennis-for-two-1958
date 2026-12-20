@@ -6,6 +6,7 @@
   <title>Ein Ball aus Licht · Tennis for Two</title>
   <link rel="stylesheet" href="archive.css">
   <script defer src="physics.js"></script>
+  <script defer src="sound.js"></script>
   <script defer src="archive.js"></script>
   <meta http-equiv="x-dns-prefetch-control" content="off">
 </head>
@@ -231,46 +232,52 @@
       <div class="spread listening" id="ton">
         <div>
           <h3>Sechs Schaltgeräusche</h3>
-          <p>Die Links öffnen William Hunters Film kurz vor dem jeweiligen Geräusch. Die Zeitmarken bezeichnen den gemessenen Beginn auf der Tonspur. Die Benennungen beruhen auf dem Vergleich mit dem Bild. <a class="ref" href="#q9">9</a></p>
+          <p>Tippe auf eine Zeile, um die Aufnahme direkt anzuhören. Der Pfeil ↗ öffnet die zugehörige Stelle in William Hunters Film. Die Zeitangaben beziehen sich auf die Tonspur des Nachbaus. <a class="ref" href="#q9">9</a></p>
         </div>
         <div>
           <div id="samples">
-            <a href="https://www.youtube.com/watch?v=6PG2mdU_i8k&amp;t=9s" target="_blank" rel="noopener noreferrer" aria-label="Tastendruck auf YouTube anhören">
+            <div><button type="button" data-clip="paddle1" aria-label="Tastendruck anhören">
               <svg aria-hidden="true" class="triangle"><use href="#play"/></svg>
               <span>Tastendruck<time datetime="PT09.635S">00:09,635</time></span>
               <svg aria-hidden="true" viewBox="0 0 250 15" class="duration" preserveAspectRatio="none"><path d="M0 7.5H250" stroke="#424c43"/><path d="M0 7.5H159" stroke="currentColor" stroke-width="4"/></svg>
-              <time class="length" datetime="PT0.159S">159 ms</time><b>↗</b>
-            </a>
-            <a href="https://www.youtube.com/watch?v=6PG2mdU_i8k&amp;t=9s" target="_blank" rel="noopener noreferrer" aria-label="Loslassen auf YouTube anhören">
+              <time class="length" datetime="PT0.159S">159 ms</time></button>
+              <a href="https://www.youtube.com/watch?v=6PG2mdU_i8k&amp;t=9s" target="_blank" rel="noopener noreferrer" aria-label="Tastendruck auf YouTube anhören"><b>↗</b></a>
+            </div>
+            <div><button type="button" data-clip="release1" aria-label="Loslassen anhören">
               <svg aria-hidden="true" class="triangle"><use href="#play"/></svg>
               <span>Loslassen<time datetime="PT09.801S">00:09,801</time></span>
               <svg aria-hidden="true" viewBox="0 0 250 15" class="duration" preserveAspectRatio="none"><path d="M0 7.5H250" stroke="#424c43"/><path d="M0 7.5H117" stroke="currentColor" stroke-width="4"/></svg>
-              <time class="length" datetime="PT0.117S">117 ms</time><b>↗</b>
-            </a>
-            <a href="https://www.youtube.com/watch?v=6PG2mdU_i8k&amp;t=6s" target="_blank" rel="noopener noreferrer" aria-label="Seitenwechsel auf YouTube anhören">
+              <time class="length" datetime="PT0.117S">117 ms</time></button>
+              <a href="https://www.youtube.com/watch?v=6PG2mdU_i8k&amp;t=9s" target="_blank" rel="noopener noreferrer" aria-label="Loslassen auf YouTube anhören"><b>↗</b></a>
+            </div>
+            <div><button type="button" data-clip="cross1" aria-label="Seitenwechsel anhören">
               <svg aria-hidden="true" class="triangle"><use href="#play"/></svg>
               <span>Seitenwechsel<time datetime="PT07.012S">00:07,012</time></span>
               <svg aria-hidden="true" viewBox="0 0 250 15" class="duration" preserveAspectRatio="none"><path d="M0 7.5H250" stroke="#424c43"/><path d="M0 7.5H240" stroke="currentColor" stroke-width="4"/></svg>
-              <time class="length" datetime="PT0.24S">240 ms</time><b>↗</b>
-            </a>
-            <a href="https://www.youtube.com/watch?v=6PG2mdU_i8k&amp;t=7s" target="_blank" rel="noopener noreferrer" aria-label="Bodenkontakt auf YouTube anhören">
+              <time class="length" datetime="PT0.24S">240 ms</time></button>
+              <a href="https://www.youtube.com/watch?v=6PG2mdU_i8k&amp;t=6s" target="_blank" rel="noopener noreferrer" aria-label="Seitenwechsel auf YouTube anhören"><b>↗</b></a>
+            </div>
+            <div><button type="button" data-clip="bounce1" aria-label="Bodenkontakt anhören">
               <svg aria-hidden="true" class="triangle"><use href="#play"/></svg>
               <span>Bodenkontakt<time datetime="PT07.657S">00:07,657</time></span>
               <svg aria-hidden="true" viewBox="0 0 250 15" class="duration" preserveAspectRatio="none"><path d="M0 7.5H250" stroke="#424c43"/><path d="M0 7.5H184" stroke="currentColor" stroke-width="4"/></svg>
-              <time class="length" datetime="PT0.184S">184 ms</time><b>↗</b>
-            </a>
-            <a href="https://www.youtube.com/watch?v=6PG2mdU_i8k&amp;t=56s" target="_blank" rel="noopener noreferrer" aria-label="Netztreffer auf YouTube anhören">
+              <time class="length" datetime="PT0.184S">184 ms</time></button>
+              <a href="https://www.youtube.com/watch?v=6PG2mdU_i8k&amp;t=7s" target="_blank" rel="noopener noreferrer" aria-label="Bodenkontakt auf YouTube anhören"><b>↗</b></a>
+            </div>
+            <div><button type="button" data-clip="net" aria-label="Netztreffer anhören">
               <svg aria-hidden="true" class="triangle"><use href="#play"/></svg>
               <span>Netztreffer<time datetime="PT56.508S">00:56,508</time></span>
               <svg aria-hidden="true" viewBox="0 0 250 15" class="duration" preserveAspectRatio="none"><path d="M0 7.5H250" stroke="#424c43"/><path d="M0 7.5H213" stroke="currentColor" stroke-width="4"/></svg>
-              <time class="length" datetime="PT0.213S">213 ms</time><b>↗</b>
-            </a>
-            <a href="https://www.youtube.com/watch?v=6PG2mdU_i8k&amp;t=23s" target="_blank" rel="noopener noreferrer" aria-label="Neuer Ball auf YouTube anhören">
+              <time class="length" datetime="PT0.213S">213 ms</time></button>
+              <a href="https://www.youtube.com/watch?v=6PG2mdU_i8k&amp;t=56s" target="_blank" rel="noopener noreferrer" aria-label="Netztreffer auf YouTube anhören"><b>↗</b></a>
+            </div>
+            <div><button type="button" data-clip="reset" aria-label="Neuer Ball anhören">
               <svg aria-hidden="true" class="triangle"><use href="#play"/></svg>
               <span>Neuer Ball<time datetime="PT23.390S">00:23,390</time></span>
               <svg aria-hidden="true" viewBox="0 0 250 15" class="duration" preserveAspectRatio="none"><path d="M0 7.5H250" stroke="#424c43"/><path d="M0 7.5H201" stroke="currentColor" stroke-width="4"/></svg>
-              <time class="length" datetime="PT0.201S">201 ms</time><b>↗</b>
-            </a>
+              <time class="length" datetime="PT0.201S">201 ms</time></button>
+              <a href="https://www.youtube.com/watch?v=6PG2mdU_i8k&amp;t=23s" target="_blank" rel="noopener noreferrer" aria-label="Neuer Ball auf YouTube anhören"><b>↗</b></a>
+            </div>
           </div>
           <p class="sample-note">Die Balken vergleichen die Länge der untersuchten Tonabschnitte. Sie sind keine Messung der Anzugszeit eines einzelnen Relais.</p>
         </div>
@@ -295,7 +302,7 @@
 
     <section id="quellen">
       <p class="label">05 &nbsp; / &nbsp; Nachweise</p>
-      <h2>Quellen und Bildrechte</h2>
+      <h2>Quellen, Bild- und Tonrechte</h2>
       <ol class="sources">
         <li id="q1"><strong>Brookhaven National Laboratory</strong><div><a target="_blank" rel="noopener noreferrer" href="https://www.bnl.gov/about/history/firstvideo.php">The First Video Game?</a> Historischer Überblick, Schaltungsprinzip und Vorgeschichte.</div></li>
         <li id="q2"><strong>Raiford Guins</strong><div><a target="_blank" rel="noopener noreferrer" href="https://www.museumofplay.org/blog/following-the-bouncing-ball-tennis-for-two-at-the-strong/">Following the Bouncing Ball</a> · The Strong National Museum of Play. Fotos, Laborbuch und Probleme beim Wiederaufbau. Siehe auch <a target="_blank" rel="noopener noreferrer" href="https://ourdigitalheritage.org/hostedArchives/playitagain/the-william-a-higinbotham-game-studies-collection/index.html">The William A. Higinbotham Game Studies Collection</a>.</div></li>
@@ -305,7 +312,7 @@
         <li id="q6"><strong>Brookhaven · 2008</strong><div>Diane Greenberg, <a target="_blank" rel="noopener noreferrer" href="https://www.bnl.gov/newsroom/news.php?a=1964">Celebrating ‘Tennis for Two’</a> · Bericht vom Jubiläum. Peter Takacs, <a target="_blank" rel="noopener noreferrer" href="https://www.osti.gov/biblio/987603">First Video Game</a> · Film im US-Energiearchiv OSTI.</div></li>
         <li id="q7"><strong>MEGA · T42</strong><div><a target="_blank" rel="noopener noreferrer" href="https://www.m-e-g-a.org/research-education/research/t42-tennis-for-two/">T42 – Tennis for Two</a> · Museum of Electronic Games &amp; Art. Spielablauf, Relais, Aufbau und Fotos der Handgeräte.</div></li>
         <li id="q8"><strong>Brookhaven · Nachbau</strong><div><a target="_blank" rel="noopener noreferrer" href="https://www.bnl.gov/about/history/firstvideo.php">Brookhaven National Laboratory</a> · Fotografien des Nachbaus und historischer Rückblick. <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=u6mu5B-YZU8">Film des Labors</a>. Die Zeichnung am Anfang des Archivs veranschaulicht das Anzeigeprinzip.</div></li>
-        <li id="q9"><strong>William Hunter · 2007</strong><div><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=6PG2mdU_i8k">Tennis for Two – The Original Video Game</a> · Aus diesem Film stammen die 45 Positionsmessungen und die Zeitangaben zu sechs Schaltgeräuschen. <a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Tennis_for_Two_-_The_Original_Video_Game.webm">Quellennachweis</a> · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</div></li>
+        <li id="q9"><strong>William Hunter · 2007</strong><div><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=6PG2mdU_i8k">Tennis for Two – The Original Video Game</a> · Aus diesem Film stammen die 45 Positionsmessungen und die 13 Tonproben der Simulation. Die Ausschnitte wurden geschnitten, in Mono gemischt, gefiltert, an den Rändern ein- und ausgeblendet und als MP3 kodiert. <a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Tennis_for_Two_-_The_Original_Video_Game.webm">Quellennachweis</a> · <a target="_blank" rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>.</div></li>
         <li id="q10"><strong>MEGA · 2011</strong><div><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=K11UE_SLoRI">T42 – Tennis for Two 2011</a> und <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=r92nPSJMztY">Tennis for Two 2011 (final)</a> · Werkstatt- und Spielaufnahmen auf der Projektseite des Museums.</div></li>
       </ol>
       <a class="back" href="#anfang">Zum Anfang ↑</a>

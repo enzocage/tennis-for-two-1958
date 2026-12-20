@@ -4,7 +4,7 @@ Die Simulation ist ein eigenständiges, inoffizielles Projekt. Gerätebezeichnun
 
 ## Originalaufnahmen und Pläne
 
-In der aktuellen Fassung von Quellbaum und FTP-Paket werden keine originalen Fotos, Filmdateien, Einzelbilder, eingescannten Schaltpläne, Tonspuren oder daraus geschnittenen Klangproben mitgeliefert. Im Archiv öffnen sich Originale erst auf Anforderung beim jeweiligen Anbieter. Externe Dienste erhalten beim Abruf Verbindungsdaten und können ihren Inhalt ändern oder sperren. Ein Quellenlink überträgt keine Nutzungsrechte.
+Das FTP-Paket enthält 13 bearbeitete Tonproben aus dem Film von William Hunter. Das [Tonprotokoll](TON.md) nennt die Zeitmarken, Bearbeitungen und Lizenzangaben. Vollständige Filme, Fotos und historische Pläne öffnen sich erst auf Anforderung beim jeweiligen Anbieter. Externe Dienste erhalten beim Abruf Verbindungsdaten und können ihren Inhalt ändern oder sperren. Ein Quellenlink überträgt keine Nutzungsrechte.
 
 | Werk | Herkunft und Wiedergabe |
 |---|---|
@@ -15,6 +15,6 @@ In der aktuellen Fassung von Quellbaum und FTP-Paket werden keine originalen Fot
 ## Eigene Darstellung und bereitgestelltes Material
 
 - Die Bedienflächen sind mit SVG und CSS programmiert und orientieren sich an den für das Projekt bereitgestellten Gerätefotos. Die Vektorgrafik des Schiedsrichters, die Zähltafel und die Flugbahngrafiken wurden für die Webanwendung gezeichnet. Die Schriften kommen aus dem Betriebssystem.
-- Die Klangmodelle in `sound.js` und `referee-audio.js` erzeugen mechanische Geräusche, Netzbrumm, Pfiffe und Fanfaren zur Laufzeit. Der Turniermodus ist eine moderne Ergänzung nach den [ITF-Tennisregeln](https://www.itftennis.com/media/7221/2026-rules-of-tennis-english.pdf), insbesondere Regeln 1, 5–7, 18–20 und 24.
+- Die Datei `sound.js` enthält die Ausschnitte des Brookhaven-Nachbaus in Mono mit Hochpass und kurzen Blenden. Die Datei `referee-audio.js` erzeugt Pfiffe und Fanfaren zur Laufzeit. Der Turniermodus ist eine moderne Ergänzung nach den [ITF-Tennisregeln](https://www.itftennis.com/media/7221/2026-rules-of-tennis-english.pdf), insbesondere Regeln 1, 5–7, 18–20 und 24.
 - Der Text der [Gesamtanalyse](analyse.html) stammt aus der für diese Veröffentlichung bereitgestellten Word-Datei. Format, Tabellen und Formeln wurden für HTML aufbereitet. Der redaktionelle Abgleich ist gesondert kenntlich gemacht. Das Word-Dokument selbst und dessen Metadaten werden nicht ausgeliefert.
 - Quellen und technische Annahmen stehen auch im [Archiv](archive.html#quellen). Die verlinkten Veröffentlichungen belegen die Herkunft. Allein daraus lassen sich eine lückenlose Rechtekette und die Veröffentlichungsrechte am bereitgestellten Text nicht unabhängig bestätigen. Dieses Verzeichnis vergibt keine pauschale Lizenz für fremde Werke oder Marken.

@@ -147,21 +147,27 @@ aside h3 { color: var(--gold); font-size: 1rem; font-weight: 550 }
 .sound { padding-top: 50px; border-top: 1px solid var(--line); grid-template-columns: 1fr 1.1fr }
 .listening { margin-top: 42px; padding-top: 42px; border-top: 1px solid var(--line) }
 .listening h3 + p { margin-top: .68em }
-#samples a {
+#samples > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 36px;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+}
+#samples button {
   text-decoration: none;
   display: grid;
   width: 100%;
-  grid-template-columns: 18px minmax(110px, .75fr) 1fr 55px 16px;
+  grid-template-columns: 18px minmax(110px, .75fr) 1fr 55px;
   align-items: center;
   text-align: left;
   gap: 14px;
   padding: 10px 0;
   color: var(--paper);
   font-size: .94rem;
-  border-bottom: 1px solid var(--line);
 }
-#samples a:first-child { padding-top: 0 }
-#samples a:hover { color: var(--mint) }
+#samples a { text-align: center; padding: 10px 0; text-decoration: none }
+#samples button:hover { color: var(--mint) }
+#samples button:active .triangle { fill: var(--gold) }
 #samples .triangle { width: 18px; height: 18px; fill: var(--mint) }
 #samples .duration { width: 100%; height: 15px; color: #82b997 }
 #samples time { display: block; font: 12px/1.5 var(--mono); color: var(--dim) }
@@ -219,7 +225,7 @@ aside h3 { color: var(--gold); font-size: 1rem; font-weight: 550 }
 }
 @media (max-width: 460px) {
   .contents a::after { content: "" }
-  #samples a { gap: 8px; grid-template-columns: 16px 98px 1fr 51px 13px }
+  #samples button { gap: 8px; grid-template-columns: 16px 98px 1fr 51px }
   #samples .triangle { width: 15px; height: 15px }
 }
 

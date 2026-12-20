@@ -80,6 +80,9 @@
   }
   compareFrames();
 
+  for (const button of document.querySelectorAll('#samples button[data-clip]')) {
+    button.addEventListener('click', () => Sound.preview(button.dataset.clip));
+  }
 
   // The player requires an HTTP referrer. Direct links remain available offline.
   if (!["http:", "https:"].includes(location.protocol)) return;

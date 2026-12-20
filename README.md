@@ -25,7 +25,7 @@ Den Drehknopf mit Maus oder Finger nach rechts oder oben ziehen, um den nächste
 - **M** schaltet den Spielton um. **H** öffnet die Hilfe.
 - **Einstellungen** bietet Spiel zu zweit, einen Computergegner und eine Vorführung. Dort finden sich auch die Geräteansicht, Schwerkraft, Leuchtfarbe, Nachleuchten, Zeitlupe und der X-Y-Abgleich.
 - **Schaltung** zeigt sieben Relaisgruppen, zehn Verstärkerausgänge und deren Verlauf. Eine Spule oder einen Messpunkt wählen, pausieren und die Schaltung in 10-ms-Schritten untersuchen. Die Zeichnung lässt sich verschieben und vergrößern.
-- **Archiv** enthält die Gesamtanalyse aus der Word-Datei mit sechs Kapiteln und vier Tabellen, Quellen, Ausschnitte der Zeichnung, Zeitmarken zu Film und Ton sowie eine interaktive Grafik mit den gemessenen Ballpositionen aus 45 Einzelbildern.
+- **Archiv** enthält die Gesamtanalyse aus der Word-Datei mit sechs Kapiteln und vier Tabellen, Quellen, Ausschnitte der Zeichnung, sechs offline abspielbare Hörproben und Links zum Film sowie eine interaktive Grafik mit den gemessenen Ballpositionen aus 45 Einzelbildern.
 
 ## Turnier mit Schiedsrichter
 
@@ -59,7 +59,7 @@ Das Spiel wurde am 18. Oktober 1958 in Brookhaven vorgeführt. Die Mond- und Jup
 
 ## Material und Medien
 
-[QUELLEN.md](QUELLEN.md) dokumentiert Herkunft, Links und Rechtehinweise. Die Installation enthält selbst gezeichnete Vektorgrafiken, Messwerte, den aufbereiteten Text der bereitgestellten Gesamtanalyse und prozedural erzeugten Ton. Die Pfiffe und die kurze Fanfare sind Teil des heutigen Turniermodus. Originalfotos, Zeichnungen, Filme und Hörstellen sind über das Archiv direkt bei den veröffentlichenden Stellen erreichbar. Online lässt sich auf Wunsch der externe YouTube-Player laden. Bei lokalem Start über `file://` führen direkte Links zum Anbieter.
+[QUELLEN.md](QUELLEN.md) dokumentiert Herkunft, Links und Rechtehinweise. Die Installation enthält selbst gezeichnete Vektorgrafiken, Messwerte, den aufbereiteten Text der bereitgestellten Gesamtanalyse und 13 eingebettete Tonaufnahmen des Brookhaven-Nachbaus aus William Hunters Film. [TON.md](TON.md) enthält Lizenz, Schnittliste und Bearbeitung. Die Pfiffe und die kurze Fanfare sind Teil des heutigen Turniermodus. Originalfotos, Zeichnungen, Filme und Hörstellen sind über das Archiv direkt bei den veröffentlichenden Stellen erreichbar. Online lässt sich auf Wunsch der externe YouTube-Player laden. Bei lokalem Start über `file://` führen direkte Links zum Anbieter.
 
 ## Entwicklung
 
@@ -77,7 +77,7 @@ node --test tests/*.test.cjs
 | ai.js | Reaktionszeit, Flugbahnprognose und Schlagwahl |
 | instrument.js, controls.js, display.js | SVG-Geräte, Bedienelemente, Signalkopplung und Röhre |
 | circuit.js, circuit.css | Messplatz und Schaltzeichnung |
-| sound.js, referee-audio.js | Web-Audio-Modelle für Geräte, Pfeife und Fanfare |
+| sound.js, referee-audio.js | Geräteaufnahmen und separat erzeugte Schiedsrichtersignale |
 | scoring.js, referee.js, referee-panel.js, referee.css, umpire.svg | Zählung, Entscheidungen und grafische Erklärung |
 | archive.html, archive.css, archive.js | Ausstellung, Messbildvergleich, Abbildungen und Belege |
 | analyse.html, analyse.css | Gesamtanalyse und redaktioneller Quellenvergleich |

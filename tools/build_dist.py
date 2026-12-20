@@ -1,4 +1,5 @@
-"""Create the static FTP folder and a reproducible, flat-root ZIP without source media."""
+"""Build the FTP folder and flat ZIP with the attributed game sound bank."""
+from hashlib import sha256
 from pathlib import Path
 import re
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
@@ -11,7 +12,7 @@ index.html style.css finish.css app.js physics.js ai.js instrument.js
 display.js controls.js icon.svg bench.svg texture.svg sound.js
 circuit.js circuit.css archive.html archive.js archive.css analyse.html analyse.css
 scoring.js referee.js referee-panel.js referee-audio.js referee.css umpire.svg
-QUELLEN.md
+QUELLEN.md TON.md
 """.split()
 
 
@@ -27,7 +28,14 @@ def build():
         if not src.is_file() or src.resolve() != src or dst.resolve() != dst:
             raise ValueError(f"Missing file or unexpected link: {name}")
         data = src.read_text(encoding="utf-8")
-        # Production is vector + synthesized audio only. External viewing is opt-in.
+        # Allow only the 13 credited Hunter sound clips. Leave the generic
+        # media guard in place everywhere else, including the rest of sound.js.
+        if name == 'sound.js':
+            before, _, bank = data.partition('/* BEGIN AUDIO */')
+            bank, end, after = bank.partition('/* END AUDIO */')
+            if not end or sha256(bank.encode()).hexdigest() != '113e62ee81e6620d5f6258015b73fdbbce142a8f5ffd0fdb032827d87bdadae6':
+                raise ValueError('Missing or changed audio bank. Check clips against TON.md.')
+            data = before + after
         if re.search(r'data:(?:audio|video|image)/|;base64,|[A-Za-z0-9+/]{1024,}', data, re.I):
             raise ValueError(f"Embedded media or binary payload: {name}")
         if name == 'archive.js':
