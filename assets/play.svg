@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="136" viewBox="0 0 640 136" role="img" aria-labelledby="title">
+  <title id="title">PLAY – Tennis for Two</title>
+  <defs>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#fff5d5"/><stop offset=".24" stop-color="#dbc49a"/>
+      <stop offset=".85" stop-color="#f6e2b9"/><stop offset="1" stop-color="#a78b63"/>
+    </linearGradient>
+    <linearGradient id="enamel" x2="0" y2="1">
+      <stop stop-color="#4f877b"/><stop offset=".15" stop-color="#24665f"/>
+      <stop offset=".85" stop-color="#12423e"/><stop offset="1" stop-color="#2a6056"/>
+    </linearGradient>
+    <radialGradient id="red" cx=".35" cy=".2" r=".82">
+      <stop stop-color="#ff8858"/><stop offset=".55" stop-color="#d94320"/><stop offset="1" stop-color="#9d2414"/>
+    </radialGradient>
+    <g id="screw">
+      <circle r="7" fill="url(#rim)" stroke="#715c41" stroke-width="1.5"/>
+      <path d="M-4-4L4 4" stroke="#68583d" stroke-width="2.5"/>
+    </g>
+    <path id="wing" d="M57 56H135L142 60H73ZM40 66H142V70H40ZM57 80H135L142 76H73Z"/>
+    <path id="letters" fill-rule="evenodd" d="M0 64V0H39Q61 0 61 22T39 44H20V64ZM20 15V29H34Q41 29 41 22T34 15ZM68 0H88V48H114V64H68ZM117 64L140 0H166L189 64H168L165 53H140L137 64ZM145 39H161L153 14ZM177 0H200L213 24L226 0H248L223 41V64H203V41Z"/>
+  </defs>
+  <rect x="2" y="5" width="636" height="130" rx="19" fill="#36291d"/>
+  <rect x="2" y="2" width="636" height="128" rx="18" fill="url(#rim)" stroke="#6e5336" stroke-width="3"/>
+  <rect x="34" y="12" width="572" height="108" rx="12" fill="#0c201e" stroke="#fff1cd" stroke-width="2"/>
+  <rect x="38" y="16" width="564" height="98" rx="9" fill="url(#enamel)" stroke="#0a2220" stroke-width="2"/>
+  <rect x="44" y="22" width="552" height="86" rx="6" fill="none" stroke="#ebcf96" stroke-width="1.6"/>
+  <use href="#screw" x="18" y="66"/><use href="#screw" transform="translate(622 66) rotate(90)"/>
+  <g fill="#eac484" transform="translate(0 -3)">
+    <use href="#wing" transform="translate(43 14) scale(.75)"/>
+    <use href="#wing" transform="translate(597 14) scale(-.75 .75)"/>
+  </g>
+  <g transform="translate(196 65)">
+    <circle r="37" fill="#102d29" stroke="#10221d" stroke-width="2"/>
+    <circle r="35" fill="url(#rim)"/><circle r="31" fill="url(#red)" stroke="#6e281b" stroke-width="2"/>
+    <path d="M-10-17L18 0L-10 17Z" fill="#fff5d5"/>
+    <path d="M-22-16Q-12-30 6-26" fill="none" stroke="#ffc19b" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(252 33) skewX(-11) scale(.96 1)">
+    <use href="#letters" y="3" fill="#0c2925"/>
+    <use href="#letters" fill="#fff0cb"/>
+  </g>
+</svg>
