@@ -28,6 +28,37 @@ nav button{font-size:clamp(14px,1.12vw,18px);color:#c1beac;padding:0 3px}
 nav button[aria-current]::after{bottom:0}
 .tools{color:#e6dfc9}
 .tools .divider,.options .divider{background:#575341}
+#retroSound {
+  min-height:34px;padding:0 10px;gap:7px;
+  background:url("texture.svg"),linear-gradient(#383a30,#24251f);
+  background-blend-mode:soft-light;border:1px solid #73664e;border-radius:4px;
+  box-shadow:inset 0 1px 0 #fef6b71c,0 2px 3px #0007;
+  font:650 12px/1 var(--ui);letter-spacing:.07em;text-transform:uppercase;
+  color:#e4d7b8;text-shadow:0 1px 1px #000;
+}
+#retroSound svg{color:#d8b580}
+#retroSound:hover{border-color:var(--brass);color:#fff4d8}
+#retroSound[aria-pressed=true] {
+  color:#ffe3a3;border-color:#dfa455;background-color:#76411b;
+  background-image:url("texture.svg"),linear-gradient(#4a2d17,#76441e);
+  box-shadow:inset 0 2px 4px #160907b3,0 0 8px #f5932926;
+}
+#retroSound[aria-pressed=true] svg{color:#ffdc76;filter:drop-shadow(0 0 3px #ff8e1c)}
+@media(max-width:1110px){
+  #retroSound span{display:none}
+  #retroSound{padding:0 6px}
+}
+@media(max-width:760px){
+  #retroSound{padding:0 4px}
+  #retroSound svg{width:21px}
+}
+@media(max-width:410px) and (orientation:portrait){
+  .mast h1 span{display:none}
+  .mast .tools{gap:1px}
+}
+@media(max-width:346px) and (orientation:portrait){
+  .mast h1{font-size:16px}
+}
 #bench{
   background:url("bench.svg"),radial-gradient(ellipse at 48% 38%,#483d32,#382e26 33%,#28221c 68%,#141310 100%);
   background-size:cover;background-position:center;

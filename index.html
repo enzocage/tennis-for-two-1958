@@ -8,11 +8,11 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="circuit.css">
-  <link rel="stylesheet" href="finish.css">
+  <link rel="stylesheet" href="finish.css?v=4ef7e39a">
   <link rel="stylesheet" href="referee.css">
   <script defer src="physics.js"></script>
   <script defer src="ai.js"></script>
-  <script defer src="sound.js?v=17939da6"></script>
+  <script defer src="sound.js?v=d8198e47"></script>
   <script defer src="instrument.js"></script>
   <script defer src="display.js"></script>
   <script defer src="controls.js"></script>
@@ -21,7 +21,7 @@
   <script defer src="referee.js"></script>
   <script defer src="referee-audio.js"></script>
   <script defer src="referee-panel.js"></script>
-  <script defer src="app.js?v=11a37cf2"></script>
+  <script defer src="app.js?v=5522abed"></script>
 </head>
 <body>
   <header class="mast">
@@ -32,6 +32,10 @@
       <button data-tab="history"><i data-icon="book"></i>Archiv</button>
     </nav>
     <div class="tools">
+      <button id="retroSound" aria-label="Retro Sound" aria-pressed="false" aria-keyshortcuts="B" title="Retro Sound einschalten (B)">
+        <svg viewBox="0 0 28 20" width="25" height="19" aria-hidden="true"><path d="M1 10C5 10 4 2 8 2S11 18 15 18 18 2 22 2 23 10 27 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>Retro Sound</span>
+      </button>
       <button class="icon" id="sound" aria-label="Ton ausschalten" title="Ton ausschalten (M)"><i data-icon="speaker"></i></button>
       <button class="icon" id="helpBtn" aria-label="Spielanleitung" title="Spielanleitung (H)"><i data-icon="help"></i></button>
       <span class="divider"></span>
@@ -110,6 +114,7 @@
       <tr><th>Spieler 2</th><td><kbd>←</kbd><kbd>→</kbd></td><td><kbd>↓</kbd></td></tr>
     </tbody></table>
     <h3>Am Oszilloskop</h3>
+    <p>Mit <b>Retro Sound</b> oder <kbd>B</kbd> schaltest du Sinustöne hinzu. Links klingt der Schlag tiefer als rechts. Die Originalaufnahmen laufen mit 10 % Lautstärke mit. Ein zweiter Druck stellt den Originalton wieder her. <kbd>M</kbd> schaltet den Spielton stumm.</p>
     <p>Tippt auf das Glas zum Vergrößern. Zieht am Regler, nutzt das Mausrad oder die Pfeiltasten. Ein Doppelklick stellt einen Regler zurück. Die Buchsen lassen sich umstecken. Im X-Y-Betrieb bleibt die interne Zeitbasis außer Betrieb.</p>
     <p>Wenn die Spur verschwindet, stellt über <b>Einstellungen</b> den Abgleich wieder her. Unter <b>Schaltung</b> könnt ihr die Relais im Einzelschritt beobachten.</p>
     <p class="shortcuts"><kbd>R</kbd> Neuer Ball <kbd>Z</kbd> Zoom <kbd>M</kbd> Ton <kbd>F</kbd> Vollbild</p>

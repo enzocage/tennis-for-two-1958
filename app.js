@@ -278,6 +278,19 @@
     if(e.pointerType==='mouse')panel.show(e.target,zoomed?'Gerät anzeigen':'Röhre vergrößern','Z','',1300);
   };
   $('#glassBtn').onpointerleave=panel.hide;
+  const retroButton=$('#retroSound');
+  function setRetro(on){
+    Sound.setRetro(on);
+    retroButton.setAttribute('aria-pressed',String(on));
+    retroButton.title=on?'Zurück zum Originalton (B)':'Retro Sound · Sinustöne und 10 % Originalton (B)';
+  }
+  setRetro(loadPref('retroSound','off')==='on');
+  retroButton.onclick=()=>{
+    const on=retroButton.getAttribute('aria-pressed')!=='true';
+    Sound.unlock();
+    setRetro(on);
+    savePref('retroSound',on?'on':'off');
+  };
   $('#sound').onclick=()=>{
     muted=!muted;Sound.mute(muted);RefereeSound.mute(muted);
     icon($('#sound i'),muted?'silent':'speaker');
@@ -348,6 +361,7 @@
     if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||$('dialog[open]'))return;
     if(e.code==='KeyF'&&!e.repeat)$('#fullscreen').click();
     if(e.code==='KeyM'&&!e.repeat)$('#sound').click();
+    if(e.code==='KeyB'&&!e.repeat)retroButton.click();
     if(e.code==='KeyH'&&!e.repeat)$('#helpBtn').click();
     if(view==='history')return;
     if(e.code==='KeyT'&&!e.repeat)$('#tournament').click();

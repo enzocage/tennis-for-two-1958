@@ -1,5 +1,13 @@
 # Tonprotokoll
 
+## Optionaler Retro Sound
+
+Der Schalter mit der Sinuswelle oder die Taste **B** aktiviert zusätzliche elektronische Spieltöne. Der linke Schlag basiert auf 523,25 Hz, der rechte auf 784 Hz. Ein kurzer Oberton betont den Anschlag. Boden, Netz, Seitenwechsel und Spielende haben eigene Tonfolgen. Diese moderne Ergänzung ist beim ersten Start aus.
+
+Im Retro-Modus laufen alle Geräteaufnahmen einschließlich des Raumtons mit 10 % ihrer normalen Amplitude (−20 dB). Der Schiedsrichter und die Hörproben im Archiv behalten ihren eigenen Pegel. Der Browser speichert die Auswahl lokal.
+
+## Aufnahmen
+
 Die 13 MP3-Ausschnitte stammen aus dem mitgelieferten Film
 [Tennis for Two – The Original Video Game](https://www.youtube.com/watch?v=6PG2mdU_i8k)
 von William Hunter (2007), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).

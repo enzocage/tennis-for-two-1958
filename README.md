@@ -22,6 +22,7 @@ Den Drehknopf mit Maus oder Finger nach rechts oder oben ziehen, um den nächste
 
 - **F** schaltet Vollbild ein und aus. **Z** oder ein Klick auf das Glas vergrößert die Röhre.
 - **R** legt einen neuen Ball bereit. **Aufschlag wechseln** tauscht die Seite.
+- **Retro Sound** oder **B** mischt Sinustöne mit 10 % Originalton. Die Taste mit der Sinuswelle leuchtet bei aktivem Modus bernsteinfarben. Die Auswahl wird lokal gespeichert.
 - **M** schaltet den Spielton um. **H** öffnet die Hilfe.
 - **Einstellungen** bietet Spiel zu zweit, einen Computergegner und eine Vorführung. Dort finden sich auch die Geräteansicht, Schwerkraft, Leuchtfarbe, Nachleuchten, Zeitlupe und der X-Y-Abgleich.
 - **Schaltung** zeigt sieben Relaisgruppen, zehn Verstärkerausgänge und deren Verlauf. Eine Spule oder einen Messpunkt wählen, pausieren und die Schaltung in 10-ms-Schritten untersuchen. Die Zeichnung lässt sich verschieben und vergrößern.

@@ -8,7 +8,7 @@ const src=file=>fs.readFileSync(path.join(__dirname,'..',file),'utf8');
 
 // Inspect the Web Audio calls without needing a running audio device on CI.
 function audio(padded=false){
-  const starts=[], decoded=[];
+  const starts=[], decoded=[], notes=[], gains=[];
   let context;
   const buffer=n=>{
     const data=new Float32Array(n);
@@ -29,7 +29,14 @@ function audio(padded=false){
   class WebAudio {
     constructor(){this.currentTime=1; this.state='running';context=this;}
     createGain(){
-      return {...node(),gain:{setTargetAtTime(){},setValueAtTime(){},linearRampToValueAtTime(){}}};
+      const gain={setTargetAtTime(value){this.value=value;},setValueAtTime(){},
+        linearRampToValueAtTime(){},exponentialRampToValueAtTime(){}};
+      gains.push(gain);
+      return {...node(),gain};
+    }
+    createOscillator(){
+      const frequency={setValueAtTime(hz){this.value=hz;},exponentialRampToValueAtTime(){}};
+      return {...node(),frequency,start(){notes.push([this.type,frequency.value]);},stop(){}};
     }
     createBufferSource(){
       return {...node(),stop(){},start(t,offset,duration){starts.push({t,offset,duration,buffer:this.buffer});}};
@@ -38,9 +45,29 @@ function audio(padded=false){
   const window={AudioContext:WebAudio,OfflineAudioContext:Offline};
   vm.runInNewContext(src('dist/sound.js'),{window,atob});
   window.Sound.unlock();
-  return {sound:window.Sound,starts,decoded,context};
+  return {sound:window.Sound,starts,decoded,context,notes,gains};
 }
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
+
+test('Retro Sound mischt 10 % Originalton mit Sinustönen und respektiert die Stummschaltung',async()=>{
+  const {sound,gains,starts,notes}=audio();
+  const [,recordings,tones]=gains;
+  assert.deepEqual([recordings.value,tones.value],[1,0]);
+  sound.setRetro(true);
+  assert.deepEqual([recordings.value,tones.value],[.1,1]);
+  notes.length=0;
+  sound.play('hit',0);sound.play('hit',1);
+  assert.ok(notes[0][1]<notes[2][1]);
+  for(const cue of ['bounce','cross','net','out','reset'])sound.play(cue);
+  await settle();
+  assert.equal(starts.length,6);
+  assert.ok(notes.length>=10&&notes.every(n=>n[0]==='sine'));
+  notes.length=0;
+  sound.mute(true);sound.play('bounce');
+  sound.mute(false);sound.setRetro(false);sound.play('hit',0);
+  assert.deepEqual([recordings.value,tones.value],[1,0]);
+  assert.equal(notes.length,0);
+});
 
 test('FTP-Paket enthält alle Tonproben und spielt sechs Hörproben lokal ab',async()=>{
   assert.equal(src('dist/sound.js'),src('sound.js'));
