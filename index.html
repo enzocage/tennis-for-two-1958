@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="circuit.css">
   <link rel="stylesheet" href="finish.css">
+  <link rel="stylesheet" href="referee.css">
   <script defer src="physics.js"></script>
   <script defer src="ai.js"></script>
   <script defer src="sound.js"></script>
@@ -16,6 +17,10 @@
   <script defer src="display.js"></script>
   <script defer src="controls.js"></script>
   <script defer src="circuit.js"></script>
+  <script defer src="scoring.js"></script>
+  <script defer src="referee.js"></script>
+  <script defer src="referee-audio.js"></script>
+  <script defer src="referee-panel.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
@@ -35,6 +40,7 @@
   </header>
   <main>
     <section id="play" class="view" aria-label="Simulation">
+      <button id="pocketScore" class="match-only" aria-label="Spielstand und Schiedsrichter"></button>
       <div id="bench">
         <svg id="cables" aria-hidden="true"></svg>
         <div class="player left">
@@ -47,6 +53,8 @@
           <div class="keys"><span><kbd>←</kbd><kbd>→</kbd> Winkel</span><span><kbd>↓</kbd> Schlag</span></div>
           <button class="aiLevel" id="aiLevel" hidden title="Spielstärke wählen"><i data-icon="settings"></i><span>KI · Mittel</span></button>
         </div>
+        <button id="tally" class="match-only" aria-label="Spielstand und Schiedsrichter"></button>
+        <button id="ruling" class="match-only" aria-label="Schiedsrichterentscheidung im Detail"></button>
       </div>
     </section>
     <section class="view" id="lab" hidden aria-label="Analoge Schaltung">
@@ -64,6 +72,7 @@
     <div class="status"><span class="pilot"></span><span id="status">Bereit</span><output id="score" hidden></output></div>
     <div class="actions">
       <button id="solo" title="Gegen die KI spielen"><i data-icon="bot"></i><span>Gegen KI</span></button>
+      <button id="tournament" aria-pressed="false" aria-label="Turnier mit Schiedsrichter" title="Turnier mit Schiedsrichter (T)"><i data-icon="cup"></i><span>Turnier</span></button>
       <button id="demo"><i data-icon="play"></i><span>Demo</span></button>
       <button id="shift"><i data-icon="swap"></i><span>Aufschlag wechseln</span></button>
       <button id="reset"><i data-icon="reset"></i><span>Neuer Ball</span></button>
@@ -75,13 +84,27 @@
     </div>
   </footer>
   <div id="tip" hidden></div>
+  <div id="refLive" role="status" aria-live="polite"></div>
+  <dialog id="decision" aria-labelledby="officialTitle">
+    <button class="close icon" aria-label="Schließen"><i data-icon="close"></i></button>
+    <small>TURNIER · EINZEL</small>
+    <h2 id="officialTitle">Schiedsrichter</h2>
+    <div id="largeRuling"></div>
+    <p id="setLog"></p>
+    <p>Der Aufschlag muss zwischen Netz und Aufschlaglinie landen. Warte mit dem ersten Rückschlag, bis der Ball aufgesprungen ist. Danach sind Volleys erlaubt. Wer den Ball zweimal aufspringen lässt, verliert den Punkt.</p>
+    <p>Nach dem ersten Aufschlagfehler folgt ein zweiter Versuch. Der goldene Punkt zeigt den Aufschläger. Zwei gewonnene Sätze entscheiden das Match. Bei 6 : 6 folgt ein Tiebreak bis mindestens sieben mit zwei Punkten Vorsprung.</p>
+    <button type="button" id="resumeMatch">Weiter</button>
+  </dialog>
   <dialog id="help" aria-labelledby="helpTitle">
     <button class="close icon" aria-label="Schließen"><i data-icon="close"></i></button>
     <small>SPIELANLEITUNG</small>
     <h2 id="helpTitle">Ein Drehknopf, ein Taster</h2>
     <p>Wählt am großen Drehknopf den Abschlagwinkel. Zieht nach oben oder rechts für einen höheren Ball. Der rote Taster schlägt auf. Während der Vorführung könnt ihr mit einem Schlag sofort ein eigenes Spiel beginnen.</p>
     <p>Sobald der Ball das Netz überquert, darf die Gegenseite zurückschlagen. Ihr könnt direkt aus der Luft oder nach dem Aufprall spielen. Zu zweit zählt ihr die Punkte selbst.</p>
-    <p>Mit <b>Gegen KI</b> spielst du links. Die KI dreht den rechten Knopf und schlägt selbst. Nur in diesem Modus zählt die Anzeige unten die gewonnenen Ballwechsel. Unter Einstellungen kannst du die Spielstärke und das Tempo der Drehknöpfe ändern.</p>
+    <p>Mit <b>Gegen KI</b> spielst du links. Die KI dreht den rechten Knopf und schlägt selbst. Unter Einstellungen kannst du die Spielstärke und das Tempo der Drehknöpfe ändern.</p>
+    <h3>Turnier mit Schiedsrichter · T</h3>
+    <p>Für zwei Personen oder gegen die KI. Beim Aufschlag muss der Ball im markierten Feld aufspringen, erst dann darfst du ihn zurückschlagen. Danach sind Volleys erlaubt. Nach dem Pfiff erklärt die Karte die Entscheidung. Der nächste Ball liegt automatisch bereit.</p>
+    <p>Tippe auf die Zähltafel für den Satzverlauf und die letzte Flugbahn. Das Pokalsymbol schaltet zurück zum freien Spiel und beendet das Match. Dieser Modus ist eine heutige Ergänzung.</p>
     <table><thead><tr><th></th><th>Winkel</th><th>Schlag</th></tr></thead><tbody>
       <tr><th>Spieler 1</th><td><kbd>A</kbd><kbd>D</kbd></td><td><kbd>S</kbd></td></tr>
       <tr><th>Spieler 2</th><td><kbd>←</kbd><kbd>→</kbd></td><td><kbd>↓</kbd></td></tr>
@@ -95,6 +118,7 @@
     <button class="close icon" aria-label="Schließen"><i data-icon="close"></i></button>
     <small>SIMULATION</small><h2 id="prefsTitle">Einstellungen</h2>
     <label>Spielmodus<select id="mode"><option value="duo">Zwei Spieler</option><option value="solo">Gegen KI</option><option value="auto">Vorführung</option></select></label>
+    <label>Schiedsrichter<select id="officiating"><option value="off">Freies Spiel</option><option value="on">Turnier · 2 Gewinnsätze</option></select></label>
     <label>KI-Spielstärke<select id="level"><option value="easy">Leicht</option><option value="normal" selected>Mittel</option><option value="hard">Schwer</option></select></label>
     <div class="speed-line">
       <label for="speed">Drehtempo · A / D und ← / → <output id="speedValue" for="speed">53 °/s</output></label>

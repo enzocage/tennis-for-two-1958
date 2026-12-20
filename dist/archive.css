@@ -57,7 +57,6 @@ p, dd { text-wrap: pretty; hyphens: auto }
   padding-block: clamp(42px, 6vw, 86px);
 }
 .opening figure { width: 100%; max-width: 555px }
-.opening .plate img { filter: saturate(.9) }
 .intro { font-size: clamp(18px, 1.63vw, 22px); line-height: 1.55; max-width: 38ch }
 .analysis-link {
   display: grid;
@@ -77,7 +76,7 @@ p, dd { text-wrap: pretty; hyphens: auto }
 .analysis-link:hover { border-color: var(--mint) }
 .analysis-link:hover strong { color: var(--paper) }
 .analysis-link + .contents { margin-top: 20px }
-.label, .contents, figcaption span, .frames a, .reel h3 span, .back {
+.label, .contents, figcaption span, .reel h3 span, .back {
   font: 13px/1.48 var(--mono);
 }
 .label, figcaption span, .reel h3 span { letter-spacing: .095em; text-transform: uppercase; color: var(--gold) }
@@ -87,23 +86,6 @@ p, dd { text-wrap: pretty; hyphens: auto }
 .contents a, .back { color: var(--mint); text-decoration: none }
 .contents a::after { content: " ↘" }
 .contents a:hover, .back:hover { text-decoration: underline }
-button.plate { display: block; position: relative; width: 100%; cursor: zoom-in; overflow: hidden }
-.plate svg {
-  width: 36px;
-  height: 36px;
-  padding: 8px;
-  position: absolute;
-  bottom: 12px;
-  right: 12px;
-  background: #101612c9;
-  border: 1px solid #ffffff50;
-  color: var(--paper);
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.75;
-}
-.plate:hover svg { background: #111b15; color: var(--mint); border-color: var(--mint) }
-.plate img { display: block; width: 100%; height: auto }
 figcaption { margin-top: 13px; font-size: 14px; line-height: 1.5; color: var(--dim); text-wrap: pretty }
 figcaption span { font-size: 12px; margin-right: 7px; color: var(--paper) }
 .ref { color: var(--mint); font: 11px/1 var(--mono); vertical-align: super; position: relative; text-decoration: none }
@@ -117,16 +99,13 @@ aside { padding-left: 22px; border-left: 2px solid #997d55; color: #bcbcb1; font
 .story aside { margin-top: 32px }
 aside h3 { color: var(--gold); font-size: 1rem; font-weight: 550 }
 .prelude { margin-bottom: 40px }
-.document .plate { background: black; border: 1px solid #454943 }
-.document img { width: 116%; margin: -1% -8% }
-.document figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px }
-.document figcaption > a { white-space: nowrap; font-family: var(--mono); font-size: 12px }
 .plan-index, .explanation, .sound { margin-top: 48px }
 .plan-index > div p { font-size: .93rem; color: var(--dim); margin-top: 12px; max-width: 26ch }
 .plan-index ol { counter-reset: signal }
 .plan-index li { padding: 18px 0; border-top: 1px solid var(--line); counter-increment: signal }
 .plan-index li:first-child { padding-top: 0; border-top: 0 }
-.plan-index button {
+.plan-index h4 {
+  margin: 0;
   text-align: left;
   color: var(--mint);
   width: 100%;
@@ -138,9 +117,7 @@ aside h3 { color: var(--gold); font-size: 1rem; font-weight: 550 }
   font-weight: 500;
   padding-block: 4px;
 }
-.plan-index button::before { font: 13px/1 var(--mono); color: var(--dim); content: counter(signal, decimal-leading-zero) }
-.plan-index button::after { font: 22px/1 var(--mono); margin-left: auto; content: "↗" }
-.plan-index button:hover { color: var(--paper) }
+.plan-index h4::before { font: 13px/1 var(--mono); color: var(--dim); content: counter(signal, decimal-leading-zero) }
 .plan-index li p { margin: 6px 0 0 28px; color: #bcbdb5; font-size: .94rem }
 .trace { width: 100%; max-width: 360px; color: var(--mint); font: 13px var(--mono) }
 .reel { margin-top: 42px }
@@ -153,9 +130,8 @@ aside h3 { color: var(--gold); font-size: 1rem; font-weight: 550 }
 .comparison .measured::before { content: "○ "; color: #fed083; font-size: 18px }
 .comparison .predicted::before { content: "● "; color: var(--mint); font-size: 18px }
 .comparison .footnote { font-size: 14px; color: var(--dim) }
-.sequence { position: relative; overflow: hidden; aspect-ratio: 4 / 3 }
-.sequence img { position: absolute; width: 500%; height: 900%; max-width: none }
-.sequence svg { position: absolute; inset: 0; width: 100%; height: 100% }
+.sequence { background-color: #111b16; border: 1px solid var(--line); margin-bottom: 5px }
+.sequence svg { width: 100%; height: auto }
 #spot { stroke: #ffd48b; filter: drop-shadow(0 0 .7px #391d00) }
 #model { fill: var(--mint) }
 #prediction { stroke: var(--mint); filter: drop-shadow(0 0 1px #192b1d) }
@@ -168,17 +144,14 @@ aside h3 { color: var(--gold); font-size: 1rem; font-weight: 550 }
 .frame-controls button:disabled { opacity: .4; cursor: default }
 .reel h3 { display: flex; align-items: baseline; flex-wrap: wrap; justify-content: space-between; gap: 10px; padding-block: 17px; border-top: 1px solid var(--line) }
 .reel h3 span { font-size: 12px }
-.frames { display: grid; grid-template-columns: 1fr 1fr; gap: 24px }
-.frames.trio { grid-template-columns: repeat(3, 1fr) }
-.frames a { color: var(--mint); white-space: nowrap; margin-right: 6px; text-decoration-color: #67866d }
-.frames .plate:hover { outline: 1px solid var(--mint); outline-offset: 3px }
 .sound { padding-top: 50px; border-top: 1px solid var(--line); grid-template-columns: 1fr 1.1fr }
 .listening { margin-top: 42px; padding-top: 42px; border-top: 1px solid var(--line) }
 .listening h3 + p { margin-top: .68em }
-#samples button {
+#samples a {
+  text-decoration: none;
   display: grid;
   width: 100%;
-  grid-template-columns: 18px minmax(110px, .75fr) 1fr 55px;
+  grid-template-columns: 18px minmax(110px, .75fr) 1fr 55px 16px;
   align-items: center;
   text-align: left;
   gap: 14px;
@@ -187,11 +160,10 @@ aside h3 { color: var(--gold); font-size: 1rem; font-weight: 550 }
   font-size: .94rem;
   border-bottom: 1px solid var(--line);
 }
-#samples button:first-child { padding-top: 0 }
-#samples button:hover, #samples button.playing { color: var(--mint) }
-#samples button.playing .wave { color: var(--paper) }
+#samples a:first-child { padding-top: 0 }
+#samples a:hover { color: var(--mint) }
 #samples .triangle { width: 18px; height: 18px; fill: var(--mint) }
-#samples .wave { width: 100%; height: 34px; color: #82b997; stroke: currentColor; stroke-width: 1.7 }
+#samples .duration { width: 100%; height: 15px; color: #82b997 }
 #samples time { display: block; font: 12px/1.5 var(--mono); color: var(--dim) }
 #samples .length { text-align: right }
 .sample-note { color: var(--dim); margin-top: 10px; font-size: 13px }
@@ -216,65 +188,18 @@ aside h3 { color: var(--gold); font-size: 1rem; font-weight: 550 }
 .sources li:target { background: #1d2b22; box-shadow: -10px 0 #1d2b22, 10px 0 #1d2b22 }
 .back { padding-block: 10px }
 
-/* The scanned drawing and film stills share a pan/zoom lightbox. */
-html:has(#viewer[open]) { overflow: hidden }
-#viewer {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  max-height: none;
-  padding: 0;
-  border: 0;
-  color: var(--paper);
-  background: #101310;
-}
-#viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto }
-#viewer::backdrop { background: black }
-.bar, .tools, #detail-list { display: flex; align-items: center; gap: 8px }
-.bar { justify-content: space-between; padding: 12px 3vw }
-.bar h3 { font-size: 1.05rem }
-.tools button {
-  border: 1px solid #434c44;
-  background: #1e2420;
-  border-radius: 4px;
-  width: 40px;
-  height: 40px;
-  font: 23px/1 var(--mono);
-}
-.tools #fit { font-size: 14px; width: 74px }
-.tools #close { margin-left: 16px }
-#viewport {
-  position: relative;
-  overflow: hidden;
-  cursor: grab;
-  touch-action: none;
-  user-select: none;
-  background: #030403;
-}
-#viewport:active { cursor: grabbing }
-#viewport:focus-visible { outline-offset: -2px }
-#viewport img { position: absolute; inset: 0 auto auto 0; transform-origin: 0 0; pointer-events: none; max-width: none }
-#detail-list { justify-content: safe center; gap: 4px 12px; padding: 8px 12px 0; overflow: auto; scrollbar-width: thin }
-#detail-list:empty { display: none }
-#detail-list button { white-space: nowrap; font-size: .86rem; padding: 8px 10px }
-#detail-list button[aria-pressed=true] { color: var(--mint); box-shadow: inset 0 -2px var(--mint) }
-.hint { text-align: center; padding: 10px; font-size: 13px; color: var(--dim) }
-
 @media (max-width: 930px) {
   :root { font-size: 16px; --gap: 34px }
   main { width: 91vw }
   .opening { min-height: auto }
   .opening .contents { gap: 12px 17px }
   .spread:not(.sound, .comparison), .plan-index { grid-template-columns: 1fr 1.78fr }
-  .frames { gap: 14px }
   .reel h3 span { letter-spacing: .05em }
   .sources li { grid-template-columns: 2em minmax(0, 1.2fr) minmax(0, 2fr) }
 }
 @media (max-width: 740px) {
   main { max-width: 556px; width: 89vw }
-  .opening, .spread, .spread:not(.sound), .plan-index, .frames, .frames.trio { grid-template-columns: 1fr }
+  .opening, .spread, .spread:not(.sound), .plan-index { grid-template-columns: 1fr }
   .opening { padding-block: 38px }
   h1 { font-size: clamp(66px, 15vw, 90px) }
   h2 br { display: none }
@@ -285,34 +210,44 @@ html:has(#viewer[open]) { overflow: hidden }
   .plan-index { margin-top: 34px; row-gap: 16px }
   .plan-index > div p { max-width: none }
   .explanation, .sound { margin-top: 30px; row-gap: 22px }
-  .frames { gap: 28px }
-  .trio .plate img { max-width: 385px; margin-inline: auto }
-  .trio .plate { background: #080a08 }
   .timeline { display: block; margin-top: 18px }
   .timeline dt { border: 0; padding-bottom: 0; font-size: 25px }
   .timeline dd { padding-top: 6px }
   .sources { margin-top: 25px }
   .sources li { grid-template-columns: 2em minmax(0, 1fr); gap: 5px 8px }
   .sources li div { grid-column: 2 }
-  .bar h3 { font-size: .92rem }
-  .tools { gap: 4px }
-  .tools #fit { width: 60px; font-size: 12px }
-  .tools #close { margin-left: 4px }
 }
 @media (max-width: 460px) {
-  .bar { flex-direction: column; padding: 8px; gap: 8px }
-  .tools { gap: 10px }
-  .tools #fit { width: 74px }
-  .tools #close { margin-left: 18px }
-  .hint { font-size: 12px }
   .contents a::after { content: "" }
-  #samples button { gap: 8px; grid-template-columns: 16px 98px 1fr 51px }
+  #samples a { gap: 8px; grid-template-columns: 16px 98px 1fr 51px 13px }
   #samples .triangle { width: 15px; height: 15px }
 }
-@media (max-height: 490px) {
-  .bar { padding-block: 4px }
-  .bar h3 { font-size: 14px }
-  .hint { display: none }
-  #detail-list { padding-top: 0 }
-  .tools button { height: 35px }
+
+.lens > svg { width: 100%; max-height: 58vh; margin-inline: auto }
+.lens figcaption, .lens .external { text-align: center; display: block }
+.external { color: var(--mint); font: 14px/1.5 var(--mono); display: inline-block; padding-block: 9px; text-decoration: none }
+.external:hover { text-decoration: underline }
+.sources-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px }
+.sources-strip a { font: 27px/1.25 var(--serif); color: var(--mint); text-decoration: none; border-block: 1px solid #536359; padding: 18px 0 }
+.sources-strip small { display: block; color: var(--dim); font: 13px/1.4 var(--mono); letter-spacing: .04em; margin-bottom: 7px }
+.sources-strip a:hover { color: var(--paper); border-color: var(--mint) }
+.timestamps { list-style: none; margin: 0; padding: 0 }
+.timestamps a { display: grid; grid-template-columns: auto 1fr 18px; align-items: baseline; gap: 25px; padding: 15px 0; border-top: 1px solid var(--line); text-decoration: none; font-size: .96rem }
+.timestamps time, .timestamps b, #samples b { font: 15px/1.45 var(--mono); color: var(--mint) }
+.timestamps b { font-size: 19px }
+.timestamps time::before { content: "▶"; font-size: 12px; margin-right: 10px }
+.video { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; padding: 12px 0 0; border-top: 1px solid var(--line) }
+.video button { font: 14px/1.5 var(--mono); border: 1px solid #536359; border-radius: 2px; padding: 10px 15px; color: var(--mint) }
+.video button:hover { border-color: var(--mint) }
+.video small { width: 100%; color: var(--dim); font-size: 13px }
+.video iframe { display: block; border: 0; width: min(100%, 800px); aspect-ratio: 16 / 9; min-height: 200px; margin-top: 8px }
+.photo { border-left: 2px solid #7d7658; padding-left: 23px }
+.time-source { margin-top: 8px }
+@media (max-width: 740px) {
+  .sources-strip { grid-template-columns: 1fr; gap: 0 }
+  .sources-strip a + a { border-top: 0 }
+  .sources-strip a { font-size: 24px }
+  .timestamps a { gap: 13px; grid-template-columns: auto 1fr 12px }
+  .timestamps time::before { display: none }
+  .video { gap: 6px 15px }
 }

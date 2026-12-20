@@ -141,6 +141,14 @@ Für die kurze Nachleuchtdauer dient P1 als Referenz. [Hewlett-Packard, Applicat
 
 Die Skalen folgen der [HM-207-Bedienungsanleitung](https://www.manualslib.de/manual/765828/Hameg-Hm-207.html?page=6). Die Buchse für Masse befindet sich in der unteren Reihe neben dem Vertikaleingang. Das linke Bedienelement darüber steuert die Y-Position. An der Aufnahme der T42-Replik waren mehrere Ziffern doppelt oder nicht lesbar. Auf dem rechten Drehknopf gilt die Funktion VERNIER. Die Gradmarken und die Beschriftung der Handgeräte sind ergänzt.
 
+## Schiedsrichter und Spielgrenzen
+
+Im optionalen Turnier arbeitet ein eigener Beobachter mit den Zeitpunkten für Schlag, Boden, Netz und Feldgrenze der laufenden Schaltung. Die Grafik zeichnet die gespeicherte Bahn des letzten Schlags mit den exakten Kontaktpunkten. Die Höhe wird zur besseren Lesbarkeit je Flugbahn skaliert. Kontaktpunkte werden direkt aus dem Ereignis übernommen, Zwischenpunkte etwa alle 22 ms aufgezeichnet.
+
+Die [ITF-Regeln](https://www.itftennis.com/media/7221/2026-rules-of-tennis-english.pdf) liefern die Zählweise, den Wechsel des Aufschlags und das Verhältnis der Aufschlaglinie zur Feldhälfte (21 zu 39 Fuß). Der Aufschlag muss in der gegnerischen Hälfte bis einschließlich dieser Linie aufkommen. Die Seitenansicht bildet nur die Länge ab. Diagonales Aufschlagfeld, Fußfehler und Seitenwechsel der Personen bleiben außerhalb des Modells. Die Netzschaltung kennt nur Durchgang und Rückprall. Ein Netzroller mit Wiederholung des Aufschlags ist damit nicht erkennbar. Ein langer Ball ohne Bodenkontakt bis zur Endspannung zählt als Aus. Ein bereits im Feld aufgesprungener Ball gilt an der Grenze als nicht mehr erreichbar. Ein zu früh retournierter Aufschlag gibt dem Aufschläger den Punkt.
+
+Nach der Entscheidung hält die Simulation kurz an und setzt anschließend auf die vom Zählwerk bestimmte Seite zurück. Die moderne Schiedsrichterfunktion arbeitet mit zwei Gewinnsätzen, Vorteil und Tiebreak. Während der Vorführung und im freien Spiel bleibt sie ausgeschaltet. Pfeife, kurze Fanfaren, Schaltknackser und das Summen des Geräts entstehen aus Oszillatoren, Rauschen, Filtern und Resonanzen im Browser. Die originalen Geräusche können über die Zeitmarken im Archiv mit dem Modell verglichen werden.
+
 ## Nachprüfen
 
 Im Projektordner startet der folgende Befehl die Tests mit Node.js. Das Spiel selbst benötigt Node.js nicht.

@@ -13,9 +13,9 @@ In der Vorführung startet ein Druck auf einen der beiden roten Taster einen eig
 | Winkel kleiner und größer | A und D | ← und → |
 | Aufschlag oder Rückschlag | S | ↓ |
 
-Den Drehknopf mit Maus oder Finger nach rechts oder oben ziehen, um den nächsten Schlag steiler zu stellen. Der Schlag ist freigegeben, sobald der Ball das Netz überquert. Die genaue Position in der eigenen Hälfte bestimmt ihr durch den Zeitpunkt des Tastendrucks. Ein Volley ist möglich. Zu zweit zählt ihr die Punkte selbst.
+Den Drehknopf mit Maus oder Finger nach rechts oder oben ziehen, um den nächsten Schlag steiler zu stellen. Der Schlag ist freigegeben, sobald der Ball das Netz überquert. Die genaue Position in der eigenen Hälfte bestimmt ihr durch den Zeitpunkt des Tastendrucks. Ein Volley ist möglich. Im freien Spiel zu zweit zählt ihr die Punkte selbst.
 
-- **Gegen KI** startet das Einzel links gegen den Computer rechts. Nur hier werden gewonnene Ballwechsel gezählt. Unter **Einstellungen** stehen drei Spielstärken zur Wahl.
+- **Gegen KI** startet das Einzel links gegen den Computer rechts. Im freien Einzel werden gewonnene Ballwechsel gezählt. Unter **Einstellungen** stehen drei Spielstärken zur Wahl.
 - **Drehtempo** regelt die Tastatur für beide Seiten von 10 bis 180 °/s. Der Standard ist 53 °/s. Der Browser merkt sich Tempo, KI-Stärke, Filmkorn und Strahlunruhe, wenn lokaler Speicher verfügbar ist.
 - **Strahlunruhe** simuliert die 36-Hz-Umschaltung, den Netzbrumm und kleine Schwankungen der Ablenkung. Für ein ruhiges Bild „Stabiles Bild“ wählen und das Filmkorn auf „Statisch“ oder „Aus“ stellen.
 - **Laborabgleich und Spielregeln** verändert Platzlänge, Netzhöhe und Schlagkraft. Die manuelle Variante hält nach dem zweiten Bodenkontakt, einem Netzfehler oder dem Aus an. Mit **R** geht es weiter.
@@ -25,11 +25,21 @@ Den Drehknopf mit Maus oder Finger nach rechts oder oben ziehen, um den nächste
 - **M** schaltet den Spielton um. **H** öffnet die Hilfe.
 - **Einstellungen** bietet Spiel zu zweit, einen Computergegner und eine Vorführung. Dort finden sich auch die Geräteansicht, Schwerkraft, Leuchtfarbe, Nachleuchten, Zeitlupe und der X-Y-Abgleich.
 - **Schaltung** zeigt sieben Relaisgruppen, zehn Verstärkerausgänge und deren Verlauf. Eine Spule oder einen Messpunkt wählen, pausieren und die Schaltung in 10-ms-Schritten untersuchen. Die Zeichnung lässt sich verschieben und vergrößern.
-- **Archiv** enthält die Gesamtanalyse aus der Word-Datei mit sechs Kapiteln und vier Tabellen, Quellen, Ausschnitte der Zeichnung, Bilder aus drei Filmen, sechs Hörproben und einen interaktiven Vergleich mit 45 Einzelbildern einer Flugbahn.
+- **Archiv** enthält die Gesamtanalyse aus der Word-Datei mit sechs Kapiteln und vier Tabellen, Quellen, Ausschnitte der Zeichnung, Zeitmarken zu Film und Ton sowie eine interaktive Grafik mit den gemessenen Ballpositionen aus 45 Einzelbildern.
+
+## Turnier mit Schiedsrichter
+
+Mit **Turnier** oder **T** wechselt ihr zwischen freiem Spiel und einem Match über zwei Gewinnsätze. Wer allein spielt, wählt zusätzlich **Gegen KI**. Beim Wechsel des Gegners beginnt ein neues Match. Mit **T** endet das Turnier.
+
+Die Zähltafel zeigt Punkte, Spiele, Sätze und das Aufschlagrecht. Auf 15, 30 und 40 folgen bei Gleichstand Einstand und Vorteil. Bei 6 : 6 entscheidet ein Tiebreak auf sieben mit zwei Punkten Abstand. Nach dem ersten Aufschlagfehler gibt es einen zweiten Versuch. Der Aufschlag muss zwischen Netz und Aufschlaglinie aufspringen. Beim ersten Rückschlag wartet ihr diesen Aufprall ab, danach sind Volleys erlaubt. Wer den Ball zweimal aufspringen lässt, verliert den Punkt.
+
+Der Schiedsrichter pfeift, zeigt die letzte Flugbahn und erklärt seine Entscheidung. Den nächsten Ball legt er automatisch auf. Die Aufschlagseite startet mit dem roten Knopf. Auf die Zähltafel oder den Schiedsrichter tippen, um die Entscheidung in Ruhe anzusehen. Nach Matchende startet **Revanche** ein neues Spiel.
 
 ## FTP-Upload
 
-Den **Inhalt von [dist/](dist/)** in das gewünschte Webverzeichnis übertragen. Dort müssen `index.html`, die übrigen Webseiten und die Unterordner `archive/` und `audio/` nebeneinander liegen. Die relativen Pfade funktionieren auch in einem Unterverzeichnis. Der Webserver braucht nur statische Dateien auszuliefern.
+[tennis-for-two-ftp.zip herunterladen](https://github.com/enzocage/tennis-for-two-1958/raw/refs/heads/main/tennis-for-two-ftp.zip) und entpacken. Dieses Paket entspricht dem Inhalt von `dist/`.
+
+Den **Inhalt von [dist/](dist/)** in das gewünschte Webverzeichnis übertragen. Dort liegen `index.html` und die übrigen Dateien direkt nebeneinander. Die relativen Pfade funktionieren auch in einem Unterverzeichnis. Der Webserver braucht nur statische Dateien auszuliefern.
 
 Nach Änderungen im Projektverzeichnis mit `python tools/build_dist.py` den Ordner aktualisieren. Das Skript erzeugt außerdem `tennis-for-two-ftp.zip` mit der Startseite direkt auf der obersten Ebene und vergleicht den Inhalt mit den Quelldateien.
 
@@ -45,18 +55,15 @@ Als zweite Ansicht ist das obere Bedienfeld des DuMont 304-A aus der Archivaufna
 
 Das Spiel wurde am 18. Oktober 1958 in Brookhaven vorgeführt. Die Mond- und Jupitervarianten kamen 1959 hinzu. Die heute verfügbaren Filme zeigen spätere Aufbauten. Der [Bericht von The Strong](https://www.museumofplay.org/blog/following-the-bouncing-ball-tennis-for-two-at-the-strong/) und [Higinbothams Aussage von 1976](https://www.bnl.gov/about/docs/higinbotham_deposition.pdf) dokumentieren nicht nachgetragene Änderungen am Schaltplan.
 
-[TECHNIK.md](TECHNIK.md) erklärt das elektrische Ersatzmodell, den Abgleich am Filmbild, die Rechenverfahren und ihre Grenzen. Das Modell verwendet RC-Glieder, Ladungsteilung, Sättigung und Kontakte. Unbekannte Abgleichwerte und Schaltzeiten sind ausgewiesen. Die Gerätesymbole sind vollständig als SVG gezeichnet. Die Bilder im Archiv sind historische Belege und Vergleichsmaterial.
+[TECHNIK.md](TECHNIK.md) erklärt das elektrische Ersatzmodell, den Abgleich am Filmbild, die Rechenverfahren und ihre Grenzen. Das Modell verwendet RC-Glieder, Ladungsteilung, Sättigung und Kontakte. Unbekannte Abgleichwerte und Schaltzeiten sind ausgewiesen. Die Gerätesymbole sind vollständig als SVG gezeichnet. Die Originalaufnahmen lassen sich im Archiv beim jeweiligen Anbieter aufrufen.
 
-## Material
+## Material und Medien
 
-- William Hunter, [Tennis for Two – The Original Video Game](https://www.youtube.com/watch?v=6PG2mdU_i8k), 2007. [Quellen- und Lizenznachweis](https://commons.wikimedia.org/wiki/File:Tennis_for_Two_-_The_Original_Video_Game.webm), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Aus dem Film stammen die ausgeschnittenen Einzelbilder und die für Web Audio bearbeiteten Tonproben. [Schnittliste und Bearbeitung](audio/README.md).
-- [Brookhaven National Laboratory](https://www.bnl.gov/about/history/firstvideo.php), Schaltzeichnung EH1-900-1-3 und [DuMont-Aufnahme](https://commons.wikimedia.org/wiki/File:Tennis_For_Two_on_a_DuMont_Lab_Oscilloscope_Type_304-A.jpg).
-- [MEGA – Museum of Electronic Games & Art](https://www.m-e-g-a.org/research-education/research/t42-tennis-for-two/), T42, 2011. Gerätefoto und gekennzeichnete Standbilder aus den beiden Dokumentationen des Nachbaus. Die vollständigen Filme sind im Archiv verlinkt.
-- Der Nachweis der Quellen und Bearbeitungen gilt für die jeweils genannten Inhalte. Für die historischen Fotos und Pläne wird hier keine pauschale freie Lizenz vergeben.
+[QUELLEN.md](QUELLEN.md) dokumentiert Herkunft, Links und Rechtehinweise. Die Installation enthält selbst gezeichnete Vektorgrafiken, Messwerte, den aufbereiteten Text der bereitgestellten Gesamtanalyse und prozedural erzeugten Ton. Die Pfiffe und die kurze Fanfare sind Teil des heutigen Turniermodus. Originalfotos, Zeichnungen, Filme und Hörstellen sind über das Archiv direkt bei den veröffentlichenden Stellen erreichbar. Online lässt sich auf Wunsch der externe YouTube-Player laden. Bei lokalem Start über `file://` führen direkte Links zum Anbieter.
 
 ## Entwicklung
 
-HTML, CSS und JavaScript liegen getrennt. Es werden keine Bibliotheken oder Schriften aus dem Netz geladen. Die einzigen Netzwerkziele sind manuell aufgerufene Quellenlinks. Für die automatisierten Rechentests wird Node.js benötigt.
+HTML, CSS und JavaScript liegen getrennt. Es werden keine Bibliotheken oder Schriften aus dem Netz geladen. Erst die bewusste Auswahl einer externen Quelle oder des Videoplayers nimmt Verbindung zum Anbieter auf. Für die automatisierten Rechentests wird Node.js benötigt.
 
 ~~~sh
 node --test tests/*.test.cjs
@@ -70,8 +77,8 @@ node --test tests/*.test.cjs
 | ai.js | Reaktionszeit, Flugbahnprognose und Schlagwahl |
 | instrument.js, controls.js, display.js | SVG-Geräte, Bedienelemente, Signalkopplung und Röhre |
 | circuit.js, circuit.css | Messplatz und Schaltzeichnung |
-| sound.js, audio/ | Überlappende Aufnahmen, eingebettete MP3-Daten und Einzeldateien |
-| archive.html, archive.css, archive.js, archive/ | Ausstellung, Messbildvergleich, Abbildungen und Belege |
+| sound.js, referee-audio.js | Web-Audio-Modelle für Geräte, Pfeife und Fanfare |
+| scoring.js, referee.js, referee-panel.js, referee.css, umpire.svg | Zählung, Entscheidungen und grafische Erklärung |
+| archive.html, archive.css, archive.js | Ausstellung, Messbildvergleich, Abbildungen und Belege |
 | analyse.html, analyse.css | Gesamtanalyse und redaktioneller Quellenvergleich |
 | tools/build_dist.py | FTP-Verzeichnis und ZIP mit Inhaltsprüfung |
-| tools/extract_audio.py | Reproduzierbarer Tonschnitt aus einer lokalen Kopie des Films |

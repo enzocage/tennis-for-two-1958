@@ -1,5 +1,6 @@
 """Create the static FTP folder and a reproducible, flat-root ZIP without source media."""
 from pathlib import Path
+import re
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -9,19 +10,13 @@ APP = """
 index.html style.css finish.css app.js physics.js ai.js instrument.js
 display.js controls.js icon.svg bench.svg texture.svg sound.js
 circuit.js circuit.css archive.html archive.js archive.css analyse.html analyse.css
-""".split()
-MEDIA = """
-archive/dumont.jpg archive/hunter-08.jpg archive/hunter-16.jpg archive/hunter-50.jpg
-archive/hunter-messreihe.jpg archive/mega-28.jpg archive/mega-42.jpg
-archive/schaltplan.png archive/t42-128.jpg archive/t42-85.jpg archive/t42_05.jpg
-audio/README.md audio/bounce1.mp3 audio/bounce2.mp3 audio/cross1.mp3 audio/cross2.mp3
-audio/detent.mp3 audio/net.mp3 audio/paddle1.mp3 audio/paddle2.mp3
-audio/release1.mp3 audio/release2.mp3 audio/reset.mp3 audio/room.mp3 audio/switch.mp3
+scoring.js referee.js referee-panel.js referee-audio.js referee.css umpire.svg
+QUELLEN.md
 """.split()
 
 
 def build():
-    files = sorted(APP + MEDIA)
+    files = sorted(APP)
     if DIST.resolve() != DIST or ZIP.resolve() != ZIP:
         raise ValueError("Check output paths for links")
     extra = {p.relative_to(DIST).as_posix() for p in DIST.rglob('*') if p.is_file()} - set(files)
@@ -31,6 +26,17 @@ def build():
         src, dst = ROOT / name, DIST / name
         if not src.is_file() or src.resolve() != src or dst.resolve() != dst:
             raise ValueError(f"Missing file or unexpected link: {name}")
+        data = src.read_text(encoding="utf-8")
+        # Production is vector + synthesized audio only. External viewing is opt-in.
+        if re.search(r'data:(?:audio|video|image)/|;base64,|[A-Za-z0-9+/]{1024,}', data, re.I):
+            raise ValueError(f"Embedded media or binary payload: {name}")
+        if name == 'archive.js':
+            # Only the on-demand button handler may set a remote iframe URL.
+            data = data.replace('frame.src = "https://www.youtube-nocookie.com/embed/"', '', 1)
+        if re.search(r'(?:src\s*=\s*["\x27]|url\(["\x27]?)(?:https?:)?//', data, re.I):
+            raise ValueError(f"Check automatic external resource in {name}")
+        if re.search(r'(?:audio/|archive/)[^\s"\x27]+\.(?:mp3|jpg|png|mp4)\b', data, re.I):
+            raise ValueError(f"Local reference to historical media: {name}")
     for name in files:
         dst = DIST / name
         dst.parent.mkdir(parents=True, exist_ok=True)

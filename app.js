@@ -2,6 +2,7 @@
 (() => {
   const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
   const icons={
+    cup:'M7 3H17V9A5 5 0 0 1 7 9ZM7 5H3Q3 12 8 12M17 5H21Q21 12 16 12M12 14V19M8 21H16L14 19H10Z',
     bot:'M5 7H19Q21 7 21 9V18Q21 20 19 20H5Q3 20 3 18V9Q3 7 5 7ZM12 7V3M10 3H14M8 11V13M16 11V13M9 17H15M1 11V15M23 11V15',
     screen:'M4 4H20Q22 4 22 6V18Q22 20 20 20H4Q2 20 2 18V6Q2 4 4 4ZM5 12H7Q8 12 9 9T12 12T15 15T17 12H19',
     chip:'M5 5H19V19H5ZM9 9H15V15H9ZM9 2V5M15 2V5M9 19V22M15 19V22M2 9H5M2 15H5M19 9H22M19 15H22',
@@ -27,6 +28,7 @@
   Instrument.create();
   const crt=new CRT(), m=new TennisMachine(onEvent), bot=new TennisAI();
   const points=[0,0];
+  let ump=null;
   const keys=new Set(), held=new Map(), flashed=[0,0];
   const paddle=[$('#paddle0'),$('#paddle1')];
   let view='play', mode='duo', paused=false, loaded=false, muted=false, zoomed=false;
@@ -38,7 +40,8 @@
     if(name==='reset'||name==='shift') {
       crt.clear(); bot.reset(); readyTime=m.time;
     }
-    if(mode==='solo'&&(name==='out'||name==='dead')){
+    if(ump)ump.event(m,name,side);
+    if(!ump&&mode==='solo'&&(name==='out'||name==='dead')){
       points[side]++;
       showScore();
     }
@@ -54,6 +57,8 @@
     let s;
     if(paused)s='Pause';
     else if(!cfg.intensity&&view==='play')s='Oszilloskop aus';
+    else if(ump?.pending)s=ump.score.winner===null?ump.last.title:'Match beendet';
+    else if(ump?.waitBounce&&m.turn>=0)s='Aufprall abwarten';
     else if(mode==='auto')s='Vorführung läuft';
     else if(m.state==='net')s='Netz';
     else if(m.manualReset&&(m.state==='out'||m.state==='dead'))s='Neuer Ball · R';
@@ -68,6 +73,39 @@
   }
   function showScore(){
     $('#score').textContent='Du '+points[0]+' : '+points[1]+' KI';
+  }
+  function officiate(active){
+    if(active && mode==='auto')setMode('duo');
+    allUp();
+    ump=active?new MatchOfficial(new TennisScore(),call=>{
+      RefereeSound.play(call.cue);
+      UmpirePanel.show(ump,mode==='solo');
+      $('#reset span').textContent=call.cue==='match'?'Revanche':'Weiter';
+      $('#reset').setAttribute('aria-label',$('#reset span').textContent);
+    }):null;
+    document.body.classList.toggle('match',active);
+    $('#tournament').setAttribute('aria-pressed',active);
+    $('#tournament').title=active?'Turnier beenden (T)':'Turnier mit Schiedsrichter (T)';
+    $('#officiating').value=active?'on':'off';
+    $('#rules').disabled=active;
+    $('#score').hidden=active||mode!=='solo';
+    $('#shift').hidden=active;
+    $('#reset').disabled=false;
+    $('#reset span').textContent='Neuer Ball';
+    $('#reset').setAttribute('aria-label','Neuer Ball');
+    if(active)UmpirePanel.show(ump,mode==='solo');
+    else $('#refLive').textContent='';
+    m.manualReset=active||mode!=='auto'&&$('#rules').value==='manual';
+    m.reset(0);pause(false);
+  }
+  function nextServe(){
+    if(!ump)return m.reset();
+    if(ump.score.winner!==null)return officiate(true);
+    ump.ready();
+    $('#ruling').classList.remove('announcing');
+    $('#reset span').textContent='Neuer Ball';
+    $('#reset').setAttribute('aria-label','Neuer Ball');
+    m.reset(ump.score.server);
   }
   function setMode(next) {
     const auto=next==='auto', solo=next==='solo';
@@ -92,6 +130,7 @@
     $('#demo').title=auto?'Selbst spielen':'Vorführung starten';
     icon($('#demo i'),auto?'pad':'play');
     $('#demo').setAttribute('aria-pressed',auto);
+    if(ump)officiate(!auto);
     readyTime=m.time;
     status();
   }
@@ -103,6 +142,7 @@
   }
   function strike(side,src) {
     if(held.has(side)||mode==='solo'&&side===1)return;
+    if(ump?.intercept(m,side))return;
     takeOver(side);
     held.set(side,src);paddle[side].classList.add('pressed');
     if((m.state==='out'||m.state==='dead') && side===m.turn)crt.clear();
@@ -115,7 +155,7 @@
   function allUp() {
     keys.clear();keyCarry=[0,0];release(0);release(1);
   }
-  const unlock=()=>Sound.unlock();
+  const unlock=()=>{Sound.unlock();if(ump)RefereeSound.unlock();};
   document.addEventListener('pointerdown',unlock,true);
   document.addEventListener('keydown',unlock,true);
   addEventListener('blur',allUp);
@@ -132,8 +172,12 @@
   }
   $$('.hit').forEach(el=>bindHit(el,+el.dataset.side));
   $$('[data-strike]').forEach(el=>bindHit(el,+el.dataset.strike));
-  $('#shift').onclick=()=>{if(mode==='auto')setMode('duo');m.shift();status();};
-  $('#reset').onclick=()=>{if(mode==='auto')setMode('duo');m.reset();status();};
+  $('#shift').onclick=()=>{if(ump)return;if(mode==='auto')setMode('duo');m.shift();status();};
+  $('#reset').onclick=()=>{if(mode==='auto')setMode('duo');nextServe();status();};
+  $('#tournament').onclick=()=>officiate(!ump);
+  $('#officiating').onchange=e=>officiate(e.target.value==='on');
+  for(const id of ['#tally','#pocketScore','#ruling'])$(id).onclick=()=>dialog('#decision');
+  $('#resumeMatch').onclick=()=>{$('#decision').close();if(ump?.pending)nextServe();};
   $('#demo').onclick=()=>{
     setMode(mode==='auto'?'duo':'auto');m.reset(0);pause(false);
     if(mode==='auto')computer(true);
@@ -175,7 +219,7 @@
       m.setAngle(1,start);
       if(mode==='auto')m.setAngle(0,start);
     }
-    m.reset();
+    if(!ump?.pending)nextServe();
   };
   $('#model').onchange=e=>{
     cfg.duMont=e.target.value==='du';
@@ -196,8 +240,8 @@
     cfg.ripple=e.target.value==='on';savePref('ripple',e.target.value);dirty=true;
   };
   function laboratory() {
-    m.reset();
-    m.manualReset=mode!=='auto'&&$('#rules').value==='manual';
+    if(!ump?.pending)nextServe();
+    m.manualReset=!!ump||mode!=='auto'&&$('#rules').value==='manual';
     m.power=Number($('#power').value)/100;
     m.setCourt(Number($('#length').value),Number($('#netHeight').value));
   }
@@ -230,7 +274,7 @@
   };
   $('#glassBtn').onpointerleave=panel.hide;
   $('#sound').onclick=()=>{
-    muted=!muted;Sound.mute(muted);
+    muted=!muted;Sound.mute(muted);RefereeSound.mute(muted);
     icon($('#sound i'),muted?'silent':'speaker');
     $('#sound').title=muted?'Ton einschalten (M)':'Ton ausschalten (M)';
     $('#sound').setAttribute('aria-label',$('#sound').title);
@@ -301,6 +345,7 @@
     if(e.code==='KeyM'&&!e.repeat)$('#sound').click();
     if(e.code==='KeyH'&&!e.repeat)$('#helpBtn').click();
     if(view==='history')return;
+    if(e.code==='KeyT'&&!e.repeat)$('#tournament').click();
     if(turnKeys.includes(e.code)){
       e.preventDefault();
       if(mode==='solo'&&e.code.startsWith('Arrow'))return;
@@ -323,7 +368,7 @@
     keys.delete(e.code);release(0,e.code);release(1,e.code);
   });
   document.addEventListener('visibilitychange',()=>{
-    previous=performance.now();allUp();Sound.mute(document.hidden||muted);
+    previous=performance.now();allUp();Sound.mute(document.hidden||muted);RefereeSound.mute(document.hidden||muted);
   });
   function keyboard(dt){
     for(let i=0;i<2;i++) {
@@ -353,14 +398,20 @@
     // independent of the monitor refresh rate. Physics runs at 2 kHz internally.
     while(dt>1e-8) {
       const t=Math.min(dt,1/120), prev=m.turn;
+      if(ump?.pending)break;
       m.step(t);
+      if(ump?.pending)break;
+      ump?.sample(m);
       if(prev<0&&m.turn>=0&&m.state==='play')Sound.play('cross',m.turn);
-      if(mode==='solo')bot.step(m,t);else computer();
+      if(mode==='solo'){
+        if(!ump?.waitBounce)bot.step(m,t);
+      }else computer();
       crt.sample(m);
       dt-=t;
     }
   }
   function refresh(dt) {
+    if(ump)$('#reset').disabled=!ump.pending;
     status();
     if(view==='lab'){
       Circuit.update(m,dt);
@@ -378,6 +429,7 @@
     if(!document.hidden&&view!=='history'&&!$('dialog[open]')){
       keyboard(dt);
       const elapsed=paused?0:dt*rate;
+      if(!paused&&ump?.tick(dt))nextServe();
       if(elapsed)advance(elapsed);
       refresh(elapsed);
     }

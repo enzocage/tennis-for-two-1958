@@ -1,5 +1,11 @@
 # Lokale Quellen, temporäre Tests und Exporte
 /.qa/
+/audio/
+/archive/
+*.mp3
+*.wav
+*.webm
+*.mov
 /*.mp4
 /*.docx
 /*.jpeg
@@ -10,6 +16,7 @@
 /T42*MEGA*.html
 /T42*MEGA*_files/
 /*.zip
+!/tennis-for-two-ftp.zip
 __pycache__/
 Thumbs.db
 .DS_Store

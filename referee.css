@@ -1,0 +1,101 @@
+/* A stained enamel scoreboard and an illustrated umpire's slip. */
+#play { container: arena / size; position: relative; }
+#refLive {position:fixed;left:-200vw;top:0;width:1px;height:1px;overflow:hidden}
+body:not(.match) .match-only,#pocketScore {display:none}
+#tournament {color:#ebc789}
+#tournament[aria-pressed=true]{color:#ffe7ab;background:#64432b;border-color:#c89a5f}
+#ruling,#tally {
+  position:absolute;z-index:1;top:5%;width:min(24.5cqw,48cqh,410px);
+  display:flex;flex-direction:column;align-items:stretch;white-space:normal;
+  box-shadow:0 .2em .22em #09090585,.25em .6em 1em #140d06a3;
+  font-size:clamp(11px,min(1.13cqw,2.24cqh),18px);gap:0;line-height:1.15;
+}
+#tally{
+  left:clamp(1.5cqw,50cqw - 90cqh,17cqw);
+  border:.23em solid #47372a;border-radius:.32em;outline:1px solid #b19166;
+  background:url('texture.svg'),linear-gradient(140deg,#1d433b,#0d2520 73%);
+  background-blend-mode:soft-light;transform:rotate(-1.3deg);color:#e5ddbe;
+  padding:.65em .8em .45em;box-shadow:inset 0 2px 6px #000b,.3em .6em 1em #140d06a3;
+  cursor:zoom-in;
+}
+.scoreRow {display:grid;grid-template-columns:1fr 18% 18% 20%;align-items:center;font:700 1em/1.2 var(--ui)}
+.legend {text-transform:uppercase;letter-spacing:.07em;padding:.1em 0 .45em;font-size:.73em;color:#e5c597}
+.legend span:first-child{text-align:left;padding-left:1.5em}
+.sideName{text-align:left;white-space:nowrap;position:relative;padding-left:1.12em}
+.serving:before{content:'';position:absolute;left:2px;top:22%;height:.6em;width:.6em;border-radius:50%;background:#ffcf74;box-shadow:0 0 .4em #efad3982}
+.scoreRow b{font:700 1.52em/1.12 var(--slab);margin:2px;border-radius:.12em;
+  background:linear-gradient(180deg,#f7edce,#d8d2b7 48%,#98886b 49%,#e1d6b7 52%,#cebf9e);
+  color:#182620;box-shadow:0 2px 3px #0008,inset 0 2px 0 #ffffe3}
+.scoreRow b:last-child{color:#953819}
+.scoreCall{border-top:1px solid #e8c9986b;padding-top:.45em;margin-top:.5em;letter-spacing:.08em;text-transform:uppercase;font:700 .88em/1.25 var(--mono);color:#efcc8d}
+#ruling,#largeRuling {
+  background:url("texture.svg"),linear-gradient(163deg,#f3e8c4,#dbc69d);
+  background-blend-mode:overlay;color:#1b332f;text-align:left;
+  padding:.55em .7em .25em;font-family:Georgia,serif;
+  border:.18em double #aa946c;outline:1px solid #c8b07f;
+}
+#ruling{
+  right:clamp(1.5cqw,50cqw - 90cqh,17cqw);cursor:zoom-in;transform:rotate(1.4deg);
+}
+.news{display:flex;align-items:center;gap:.7em;border-bottom:1px solid #756846;min-height:6.25em;padding-bottom:.32em}
+.news img{width:30%;height:auto;flex:none;align-self:end}
+.news em,.news strong{display:block}
+.news em{font:700 .82em/1.2 var(--ui);color:#953319;letter-spacing:.075em;text-transform:uppercase;margin-bottom:.3em}
+.news strong{font:italic 700 1.36em/1 var(--slab);letter-spacing:-.043em;margin-bottom:.24em}
+.news span span{display:block;font:normal .97em/1.22 Georgia,serif}
+.replay{height:4.35em;width:100%;display:block}
+#bench .replay text,.replay text{font:bold 12px var(--mono);fill:#142f29}
+#ruling.announcing {outline:2px solid #d88a49}
+#decision{max-width:min(465px,95vw)}
+#decision h2{margin-bottom:14px}
+#decision p{font-size:15px;margin-block:14px}
+#decision #setLog{font:700 14px/1.45 var(--mono);color:var(--brass)}
+#largeRuling .replay{height:auto}
+#resumeMatch{background:#e8d6a8;color:#21332d;padding:9px 16px;font:bold 16px var(--slab);width:100%}
+@media (prefers-reduced-motion:no-preference){
+  #ruling.announcing {animation:slip-in .18s ease-out}
+  @keyframes slip-in{from{margin-top:-14px;opacity:.5}}
+}
+@container arena (width < 940px) or (aspect-ratio < 1.18) or (height < 495px){
+  .match #pocketScore{
+    display:flex;align-items:center;justify-content:center;gap:4cqw;width:100%;height:44px;
+    background:url("texture.svg"),#163830;background-blend-mode:soft-light;
+    color:#e4cc8c;font:700 clamp(11px,3cqw,15px)/1.2 var(--ui);
+    border-bottom:2px solid #86795b;
+  }
+  .midCall small{display:block;color:#ede2c5;font:700 clamp(10px,2.55cqw,12px)/1.5 var(--mono)}
+  #pocketScore b{background:#ede2c5;color:#182620;margin-inline:2px;padding:2px 4px;border-radius:2px;font:700 1.32em/1.15 var(--slab)}
+  .match #bench{height:calc(100% - 44px - var(--status-height,0px))}
+  #tally,#ruling:not(.announcing){display:none}
+  #ruling.announcing{
+    right:50%;top:43%;transform:translate(50%,-50%) rotate(1deg);
+    font-size:clamp(11px,3cqh,16px);width:min(88cqw,360px);box-shadow:0 4px 36px #000c
+  }
+  #ruling .news img{max-width:6em}
+}
+@container arena (height < 352px){
+  .match #pocketScore{height:32px;font-size:12px}
+  .match #bench{height:calc(100% - 32px)}
+  .midCall small{display:inline;margin-left:12px}
+  #ruling.announcing{top:50%;font-size:11px;width:310px}
+}
+@media(max-width:1300px){#shift span{display:none}.actions{gap:6px}.actions button{padding-inline:9px}}
+@media(max-width:1080px){.options #zoom span,#reset span{display:none}.toolbar{grid-template-columns:auto 1fr auto;gap:6px}.actions{justify-content:center}}
+@media(max-width:800px){#demo span{display:none}.actions button{gap:4px;padding-inline:7px}.actions{gap:4px}}
+@media(max-width:710px){#solo span{display:none}.status{gap:5px;font-size:11px}}
+@media(max-width:630px) and (orientation:portrait){
+  #play{--status-height:30px}
+  .toolbar{grid-template-columns:1fr auto;gap:3px}
+  .actions{justify-content:flex-start}
+  #solo span{display:inline}
+  .actions button,.actions #shift{padding-inline:6px}
+}
+@media(max-width:375px) and (orientation:portrait){
+  #solo span{display:none}
+}
+@media(max-width:580px) and (orientation:landscape){
+  #tournament span{display:none}
+  .toolbar{padding-inline:7px}
+  .actions button{padding-inline:6px}
+  .status{font-size:10px;gap:4px}
+}
